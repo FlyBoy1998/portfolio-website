@@ -37,103 +37,102 @@
     <link rel="stylesheet" href="./assets/css/styles.css" />
   </head>
   <body data-page="homepage">
-    <header
-      class="homepage-header finisher-header min-vh-100 d-flex align-items-center position-relative"
-    >
-      <nav class="navbar homepage-navbar w-100 position-fixed top-0">
-        <div class="container">
-          <a
-            class="navbar__logo fade-up-initial text-decoration-none text-uppercase fs-1 fw-bold"
-            href="#"
-            >Florin <span>.</span></a
-          >
-          <ul
-            class="navbar__links fade-up-initial m-0 list-unstyled d-flex align-items-center"
-          >
-            <li>
-              <a
-                class="navbar__links--link active text-decoration-none d-inline-block h-100 py-2"
-                href="#"
-                >Home</a
-              >
-            </li>
-            <li>
-              <a
-                class="navbar__links--link text-decoration-none d-inline-block h-100 py-2"
-                href="#resume-section"
-                >Resume</a
-              >
-            </li>
-            <li>
-              <a
-                class="navbar__links--link text-decoration-none d-inline-block h-100 py-2"
-                href="#projects-section"
-                >Projects</a
-              >
-            </li>
-            <li>
-              <a
-                class="navbar__links--link hire-me-btn text-decoration-none d-inline-block h-100 py-2"
-                href="contact.html"
-                >Hire Me</a
-              >
-            </li>
-          </ul>
-          <button
-            id="hamburger-btn"
-            class="navbar__hamburger-btn fade-up-initial d-none position-relative"
-            aria-label="Hamburger Menu Button"
-            aria-expanded="false"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </nav>
-
-      <!-- Offscreen navigation menu -->
-      <nav
-        id="off-screen-nav"
-        class="off-screen-nav off-screen-nav-homepage d-none position-absolute h-100"
-      >
-        <button
-          class="off-screen-nav__close-btn position-absolute"
-          aria-label="Off-screen Navigation Close Button"
+    <nav class="navbar w-100 position-fixed top-0">
+      <div class="container">
+        <a
+          class="navbar__logo fade-up-initial text-decoration-none text-uppercase fs-1 fw-bold"
+          href="#"
+          >Florin <span>.</span></a
         >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <ul class="list-unstyled off-screen-nav__links">
+        <ul
+          class="navbar__links fade-up-initial m-0 list-unstyled d-flex align-items-center"
+        >
           <li>
             <a
+              class="navbar__links--link active text-decoration-none d-inline-block h-100 py-2"
               href="#"
-              class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
               >Home</a
             >
           </li>
           <li>
             <a
-              href="resume.html"
-              class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
+              class="navbar__links--link text-decoration-none d-inline-block h-100 py-2"
+              href="#resume-section"
               >Resume</a
             >
           </li>
           <li>
             <a
-              href="projects.html"
-              class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
+              class="navbar__links--link text-decoration-none d-inline-block h-100 py-2"
+              href="#projects-section"
               >Projects</a
             >
           </li>
           <li>
             <a
+              class="navbar__links--link hire-me-btn text-decoration-none d-inline-block h-100 py-2"
               href="contact.html"
-              class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
-              >Contact</a
+              >Hire Me</a
             >
           </li>
         </ul>
-      </nav>
+        <button
+          id="hamburger-btn"
+          class="navbar__hamburger-btn fade-up-initial d-none position-relative"
+          aria-label="Hamburger Menu Button"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+    <!-- Offscreen navigation menu -->
+    <nav
+      id="off-screen-nav"
+      class="off-screen-nav off-screen-nav-homepage d-none position-absolute h-100"
+    >
+      <button
+        class="off-screen-nav__close-btn position-absolute"
+        aria-label="Off-screen Navigation Close Button"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <ul class="list-unstyled off-screen-nav__links">
+        <li>
+          <a
+            href="#"
+            class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="resume.html"
+            class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
+            >Resume</a
+          >
+        </li>
+        <li>
+          <a
+            href="projects.html"
+            class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
+            >Projects</a
+          >
+        </li>
+        <li>
+          <a
+            href="contact.html"
+            class="off-screen-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
+            >Contact</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <header
+      class="homepage-header finisher-header vh-100 d-flex align-items-center position-relative"
+    >
       <section class="hero container">
         <div
           class="hero__content position-relative d-flex flex-column align-items-center align-items-sm-start"
@@ -191,7 +190,7 @@
       <!-- Resume section -->
       <section
         id="resume-section"
-        class="section d-flex flex-column flex-sm-row position-relative"
+        class="section d-flex align-items-center flex-sm-row position-relative vh-100"
       >
         <div
           class="resume d-flex flex-column align-items-center align-items-sm-start mb-sm-0"
@@ -258,9 +257,7 @@
             </div>
           </div>
         </div>
-        <div
-          class="tab-content align-self-center align-self-sm-start fade-up-initial p-4"
-        >
+        <div class="tab-content fade-up-initial p-4">
           <div id="about-me" class="tab-content__tab flex-column active">
             <h2 class="tab-content__tab--heading fs-2 fw-bold mb-3">
               About me
@@ -322,7 +319,7 @@
       <!-- Projects section -->
       <section
         id="projects-section"
-        class="section projects-container position-relative d-flex align-items-center"
+        class="section projects-container d-flex align-items-center position-relative vh-100"
       >
         <div class="projects d-flex flex-column">
           <h1 class="projects__heading">Featured Projects</h1>

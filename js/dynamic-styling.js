@@ -22,12 +22,6 @@ function setHeaderPadding() {
   }
 }
 
-function setSectionsHeight() {
-  sections.forEach(
-    (section) => (section.style.minHeight = `calc(100vh - ${navbarHeight}px)`),
-  );
-}
-
 function navbarScrollStyling() {
   if (window.scrollY > 0) {
     navbar.classList.add("navbar-scroll");
@@ -42,4 +36,3 @@ function navbarScrollStyling() {
   window.addEventListener(event, setHeaderPadding),
 );
 window.addEventListener("scroll", navbarScrollStyling);
-setSectionsHeight();

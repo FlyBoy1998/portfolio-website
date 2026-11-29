@@ -7,7 +7,6 @@ const offScreenNavCloseBtn = document.querySelector(
 const offScreenNavLinks = document.querySelectorAll(
   ".off-screen-nav__links--link",
 );
-const scrollerInner = document.querySelector(".scroller__inner");
 
 function addFadeLeftAnimation() {
   let animationDelay = 0.2;
@@ -33,14 +32,6 @@ function hideOffScreenNav() {
   hamburgerBtn.setAttribute("aria-expanded", false);
   offScreenNav.classList.remove("active");
   removeFadeLeftAnimation();
-}
-
-function runScroller() {
-  scrollerInner.style.animationPlayState = "running";
-}
-
-function pauseScroller() {
-  scrollerInner.style.animationPlayState = "paused";
 }
 
 function setTippyProps(element, theme, content) {

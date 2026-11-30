@@ -30,21 +30,6 @@ export const skills = [
     type: "front-end",
   },
   {
-    name: "React Router",
-    imageSrc: "./assets/images/react-router-icon.png",
-    type: "front-end",
-  },
-  {
-    name: "React Query",
-    imageSrc: "./assets/images/react-query-icon.png",
-    type: "front-end",
-  },
-  {
-    name: "React Hook Form",
-    imageSrc: "./assets/images/react-hook-form-icon.png",
-    type: "front-end",
-  },
-  {
     name: "Python",
     imageSrc: "./assets/images/python-icon.png",
     type: "back-end",

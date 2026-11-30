@@ -1,5 +1,5 @@
 new FinisherHeader({
-  count: 80,
+  count: 300,
   size: {
     min: 2,
     max: 8,

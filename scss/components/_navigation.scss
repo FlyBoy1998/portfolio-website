@@ -96,7 +96,7 @@
       }
     }
 
-    @include respond(tab-port) {
+    @include respond(tab-land) {
       display: none !important;
     }
   }
@@ -108,7 +108,7 @@
     background-color: transparent;
     animation: fadeUp $animation-delay-100;
 
-    @include respond(tab-port) {
+    @include respond(tab-land) {
       display: block !important;
     }
 

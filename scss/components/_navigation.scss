@@ -147,7 +147,7 @@
   }
 }
 
-.off-screen-nav {
+.mobile-nav {
   background-color: $color-black;
   width: 100%;
   right: 0;
@@ -155,7 +155,7 @@
   transition: transform 0.3s ease-out;
 
   @include respond(tab-port) {
-    display: flex !important;
+    // display: flex !important;
     justify-content: center;
     align-items: center;
     width: 50%;
@@ -206,27 +206,29 @@
   }
 }
 
-.offscreen-nav {
+.mobile-nav {
+  display: none;
   background-color: $color-black;
   top: 0;
   right: 0;
   transform: translateX(100%);
-  transition: transform 0.3s ease-out;
+  transition: all 0.3s ease-out;
+  transition-behavior: allow-discrete;
 
   @include respond(tab-port) {
-    display: flex !important;
-    justify-content: center;
-    align-items: center;
-    width: 50%;
-  }
-
-  @include respond(phone-port) {
-    width: 75%;
+    width: 100%;
   }
 
   &.active {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
     transform: translateX(0);
     z-index: 3;
+
+    @starting-style {
+      transform: translateX(100%);
+    }
   }
 
   &__close-btn {

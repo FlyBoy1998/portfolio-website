@@ -1,17 +1,13 @@
 const page = document.body.dataset.page;
 const hamburgerBtn = document.getElementById("hamburger-btn");
-const offScreenNav = document.getElementById("off-screen-nav");
-const offScreenNavCloseBtn = document.querySelector(
-  ".off-screen-nav__close-btn",
-);
-const offScreenNavLinks = document.querySelectorAll(
-  ".off-screen-nav__links--link",
-);
+const mobileNav = document.getElementById("mobile-nav");
+const mobileNavCloseBtn = document.querySelector(".mobile-nav__close-btn");
+const mobileNavLinks = document.querySelectorAll(".mobile-nav__links--link");
 
 function addFadeLeftAnimation() {
   let animationDelay = 0.2;
 
-  offScreenNavLinks.forEach((link) => {
+  mobileNavLinks.forEach((link) => {
     link.classList.add("fade-left");
     link.style.animation = `fadeLeft 0.6s ease-out ${animationDelay}s 1 normal forwards running`;
     animationDelay += 0.2;
@@ -19,18 +15,18 @@ function addFadeLeftAnimation() {
 }
 
 function removeFadeLeftAnimation() {
-  offScreenNavLinks.forEach((link) => (link.style.animation = ""));
+  mobileNavLinks.forEach((link) => (link.style.animation = ""));
 }
 
-function displayOffScreenNav() {
+function displayMobileNav() {
   hamburgerBtn.setAttribute("aria-expanded", true);
-  offScreenNav.classList.add("active");
+  mobileNav.classList.add("active");
   addFadeLeftAnimation();
 }
 
-function hideOffScreenNav() {
+function hideMobileNav() {
   hamburgerBtn.setAttribute("aria-expanded", false);
-  offScreenNav.classList.remove("active");
+  mobileNav.classList.remove("active");
   removeFadeLeftAnimation();
 }
 
@@ -79,6 +75,6 @@ function setTippyTooltips() {
   }
 }
 
-hamburgerBtn.addEventListener("click", displayOffScreenNav);
-offScreenNavCloseBtn.addEventListener("click", hideOffScreenNav);
+hamburgerBtn.addEventListener("click", displayMobileNav);
+mobileNavCloseBtn.addEventListener("click", hideMobileNav);
 setTippyTooltips();

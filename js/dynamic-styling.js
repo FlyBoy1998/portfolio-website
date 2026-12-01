@@ -30,7 +30,15 @@ function navbarScrollStyling() {
   }
 }
 
+function setSectionsPadding() {
+  sections.forEach((section) => {
+    section.style.paddingTop = `${navbarHeight}px`;
+    section.style.paddingBottom = `${navbarHeight}px`;
+  });
+}
+
 ["DOMContentLoaded", "resize", "orientationchange"].forEach((event) =>
   window.addEventListener(event, setHeaderPadding),
 );
 window.addEventListener("scroll", navbarScrollStyling);
+setSectionsPadding();

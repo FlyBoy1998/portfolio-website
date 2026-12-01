@@ -52,12 +52,12 @@ export const skills = [
   {
     name: "Git",
     imageSrc: "./assets/images/git-icon.png",
-    category: "tool",
+    category: "tools",
   },
   {
     name: "GitHub",
     imageSrc: "./assets/images/github-icon.png",
-    category: "tool",
+    category: "tools",
   },
   {
     name: "Leaflet JS",

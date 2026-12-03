@@ -1,8 +1,13 @@
+import { skills } from "./constants/data.js";
+
 const resumeSubtextHighlight = document.querySelector(
-  ".resume__subtext--highlight",
+  ".resume__intro--subtext--highlight",
 );
-const tabButtons = document.querySelectorAll(".resume__tab-buttons--button");
+const tabButtons = document.querySelectorAll(
+  ".resume__skills--tab-buttons button",
+);
 const tabContent = document.querySelectorAll(".tab-content__tab");
+const skillsTabIcons = document.querySelector(".resume__skills--tabs");
 
 const typed = new Typed(resumeSubtextHighlight, {
   strings: [
@@ -20,10 +25,37 @@ const typed = new Typed(resumeSubtextHighlight, {
   loopCount: Infinity,
 });
 
+function renderSkills(category = "all-skills") {
+  skillsTabIcons.innerHTML = "";
+
+  const filteredSkills =
+    category === "all-skills"
+      ? skills
+      : skills.filter((skill) => skill.category === category);
+  const markup = filteredSkills
+    .map((skill) => {
+      return `
+      <div class="skill d-flex flex-column justify-content-center align-items-center">
+        <div class="skill__icon-wrapper rounded-3">
+          <img
+            src=${skill.imageSrc}
+            class="w-100 h-100 object-fit-cover"
+            alt="${skill.name} Icon"
+          />
+        </div>
+        <p class="skill__name fs-6">${skill.name}</p>
+      </div>`;
+    })
+    .join("");
+
+  skillsTabIcons.insertAdjacentHTML("afterbegin", markup);
+}
+
 function selectResumeTab() {
   tabButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const buttonTab = button.dataset.buttonTab;
+      const buttonTab = button.dataset.skillsTabButton;
+      renderSkills(buttonTab);
 
       tabButtons.forEach((tabBtn) => {
         tabBtn.classList.remove("active");
@@ -39,3 +71,4 @@ function selectResumeTab() {
 }
 
 selectResumeTab();
+renderSkills();

@@ -1,9 +1,13 @@
-.projects-header {
+#projects-section {
+  z-index: 2;
+
   @include respond(phone-land) {
     padding: 6rem 0;
   }
 
-  .projects-container {
-    z-index: 2;
+  .projects {
+    &__heading {
+      @extend %main-heading;
+    }
   }
 }

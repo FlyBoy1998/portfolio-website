@@ -76,7 +76,6 @@
       }
 
       &--download-cv {
-        position: relative;
         border-radius: 2rem;
         padding-left: 2.2rem;
         padding-right: 2.2rem;
@@ -86,29 +85,7 @@
         animation: fadeUp $animation-delay-500;
         z-index: 1;
 
-        &::before,
-        &::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          isolation: isolate;
-          border-radius: inherit;
-          background: linear-gradient(
-            var(--gradient-angle),
-            $color-gradient-gold-1,
-            $color-gradient-gold-2
-          );
-          animation: rotation 5s linear infinite;
-          z-index: -1;
-
-          @media (prefers-reduced-motion: reduce) {
-            animation: none;
-          }
-        }
-
-        &::after {
-          filter: blur(3.5rem);
-        }
+        @include animated-gradient-glow;
       }
 
       &--github,

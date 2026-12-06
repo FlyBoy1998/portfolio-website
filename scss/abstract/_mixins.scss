@@ -31,6 +31,34 @@
   }
 }
 
+@mixin animated-gradient-glow {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    border-radius: inherit;
+    background: linear-gradient(
+      var(--gradient-angle),
+      $color-gradient-gold-1,
+      $color-gradient-gold-2
+    );
+    animation: rotation 5s linear infinite;
+    z-index: -1;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &::after {
+    filter: blur(3.5rem);
+  }
+}
+
 @mixin gradient-border($width: 2px, $radius: inherit) {
   position: relative;
 

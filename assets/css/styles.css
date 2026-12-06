@@ -1,38 +1,38 @@
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-.contact-header, .projects-header, .resume-header, .homepage-header {
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: top;
-  overflow: hidden;
-}
-
-.contact-header .flex-container .main-content .contact-heading, .resume-header .flex-container .resume__heading, .homepage-header .hero__title {
+.contact-header .flex-container .main-content .contact-heading, #projects-section .projects__heading, #resume-section .resume__intro--heading, .header .hero__title {
   display: inline-block;
-  font-size: 4.5rem;
+  font-size: 4.2rem;
   position: relative;
   padding: 0.5rem;
-  margin-bottom: 1.5rem;
   font-weight: 800;
   color: rgb(245, 245, 245);
 }
+.contact-header .flex-container .main-content .contact-heading::before, #projects-section .projects__heading::before, #resume-section .resume__intro--heading::before, .header .hero__title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, rgb(187, 121, 0), transparent 40%);
+  filter: blur(1rem);
+}
 @media only screen and (min-width: 75em) {
-  .contact-header .flex-container .main-content .contact-heading, .resume-header .flex-container .resume__heading, .homepage-header .hero__title {
-    font-size: 4.5rem;
+  .contact-header .flex-container .main-content .contact-heading, #projects-section .projects__heading, #resume-section .resume__intro--heading, .header .hero__title {
+    font-size: 4.2rem;
   }
 }
 @media only screen and (max-width: 62em) {
-  .contact-header .flex-container .main-content .contact-heading, .resume-header .flex-container .resume__heading, .homepage-header .hero__title {
-    font-size: 4rem;
+  .contact-header .flex-container .main-content .contact-heading, #projects-section .projects__heading, #resume-section .resume__intro--heading, .header .hero__title {
+    font-size: 3.8rem;
   }
 }
 @media only screen and (max-width: 48em) {
-  .contact-header .flex-container .main-content .contact-heading, .resume-header .flex-container .resume__heading, .homepage-header .hero__title {
-    font-size: 3.5rem;
+  .contact-header .flex-container .main-content .contact-heading, #projects-section .projects__heading, #resume-section .resume__intro--heading, .header .hero__title {
+    font-size: 3.4rem;
   }
 }
 @media only screen and (max-width: 36em) {
-  .contact-header .flex-container .main-content .contact-heading, .resume-header .flex-container .resume__heading, .homepage-header .hero__title {
-    font-size: 4rem;
+  .contact-header .flex-container .main-content .contact-heading, #projects-section .projects__heading, #resume-section .resume__intro--heading, .header .hero__title {
+    font-size: 3.8rem;
   }
 }
 
@@ -112,10 +112,10 @@
   }
 }
 #finisher-canvas {
+  position: fixed !important;
+  inset: 0 !important;
   background-color: rgba(0, 0, 0, 0) !important;
   z-index: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
 }
 
 .tippy-box {
@@ -142,11 +142,15 @@
 }
 
 html {
+  box-sizing: border-box;
   font-size: 62.5%;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 0;
 }
 @media only screen and (max-width: 62em) {
   html {
     font-size: 56.25%;
+    scroll-snap-type: none;
   }
 }
 @media only screen and (max-width: 48em) {
@@ -187,10 +191,14 @@ html {
 }
 
 body {
-  box-sizing: border-box;
   font-family: "Roboto", sans-serif;
   background-color: rgb(10, 10, 86);
   font-size: 1.6rem;
+  background-image: url("../../assets/images/earth-tech.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top;
+  background-attachment: fixed;
 }
 
 h1,
@@ -207,15 +215,15 @@ h6 {
   outline-offset: 4px !important;
 }
 
-.navbar-scroll {
-  background-color: rgb(16, 16, 16);
-  padding: 2.4rem !important;
-  box-shadow: 1px 2px 10px 3px rgb(255, 183, 49);
+header,
+#resume-section,
+#projects-section {
+  scroll-snap-align: start;
 }
 
 .navbar {
   color: rgb(245, 245, 245);
-  padding: 3rem 0;
+  height: 6rem;
   z-index: 3;
   transition: all 0.25s ease-out;
 }
@@ -234,7 +242,7 @@ h6 {
   color: rgb(255, 183, 49);
 }
 .navbar__links {
-  gap: 1.8rem;
+  gap: 1.4rem;
   border-bottom: 2px solid transparent;
   animation: fadeUp 0.7s ease-out 100ms forwards;
 }
@@ -253,7 +261,6 @@ h6 {
 .navbar__links .hire-me-btn:hover {
   background: linear-gradient(135deg, rgba(255, 177, 30, 0.3), rgba(255, 136, 0, 0.12));
   box-shadow: 0 0 7px rgb(255, 183, 49), 0 0 18px rgba(255, 166, 0, 0.85), 0 0 35px rgba(255, 140, 0, 0.55), inset 0 0 12px rgba(255, 174, 20, 0.2);
-  transform: translateY(-2px);
 }
 @media (prefers-reduced-motion: reduce) {
   .navbar__links .hire-me-btn {
@@ -277,7 +284,7 @@ h6 {
   background: linear-gradient(135deg, rgba(255, 166, 0, 0.13), rgba(255, 166, 0, 0.02));
   box-shadow: 0 0 5px rgba(255, 166, 0, 0.5), 0 0 15px rgba(255, 166, 0, 0.5), inset 0 0 10px rgba(255, 166, 0, 0.35);
 }
-@media only screen and (max-width: 48em) {
+@media only screen and (max-width: 62em) {
   .navbar__links {
     display: none !important;
   }
@@ -289,7 +296,7 @@ h6 {
   background-color: transparent;
   animation: fadeUp 0.7s ease-out 100ms forwards;
 }
-@media only screen and (max-width: 48em) {
+@media only screen and (max-width: 62em) {
   .navbar__hamburger-btn {
     display: block !important;
   }
@@ -325,7 +332,7 @@ h6 {
   filter: blur(1.2rem);
 }
 
-.off-screen-nav {
+.mobile-nav {
   background-color: rgb(16, 16, 16);
   width: 100%;
   right: 0;
@@ -333,23 +340,22 @@ h6 {
   transition: transform 0.3s ease-out;
 }
 @media only screen and (max-width: 48em) {
-  .off-screen-nav {
-    display: flex !important;
+  .mobile-nav {
     justify-content: center;
     align-items: center;
     width: 50%;
   }
 }
 @media only screen and (max-width: 36em) {
-  .off-screen-nav {
+  .mobile-nav {
     width: 75%;
   }
 }
-.off-screen-nav.active {
+.mobile-nav.active {
   transform: translateX(0);
   z-index: 3;
 }
-.off-screen-nav__close-btn {
+.mobile-nav__close-btn {
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -360,11 +366,11 @@ h6 {
   border-radius: 50%;
 }
 @media only screen and (max-width: 36em) {
-  .off-screen-nav__close-btn {
+  .mobile-nav__close-btn {
     right: 0.8rem;
   }
 }
-.off-screen-nav__close-btn::before {
+.mobile-nav__close-btn::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -372,39 +378,41 @@ h6 {
   border-radius: inherit;
   filter: blur(1rem);
 }
-.off-screen-nav__links > *:not(:last-child) {
+.mobile-nav__links > *:not(:last-child) {
   margin-bottom: 3rem;
 }
-.off-screen-nav__links--link {
+.mobile-nav__links--link {
   color: rgb(255, 183, 49);
   font-family: "Orbitron", sans-serif;
 }
 
-.offscreen-nav {
+.mobile-nav {
+  display: none;
   background-color: rgb(16, 16, 16);
   top: 0;
   right: 0;
   transform: translateX(100%);
-  transition: transform 0.3s ease-out;
+  transition: all 0.3s ease-out;
+  transition-behavior: allow-discrete;
 }
 @media only screen and (max-width: 48em) {
-  .offscreen-nav {
-    display: flex !important;
-    justify-content: center;
-    align-items: center;
-    width: 50%;
+  .mobile-nav {
+    width: 100%;
   }
 }
-@media only screen and (max-width: 36em) {
-  .offscreen-nav {
-    width: 75%;
-  }
-}
-.offscreen-nav.active {
+.mobile-nav.active {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
   transform: translateX(0);
   z-index: 3;
 }
-.offscreen-nav__close-btn {
+@starting-style {
+  .mobile-nav.active {
+    transform: translateX(100%);
+  }
+}
+.mobile-nav__close-btn {
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -415,11 +423,11 @@ h6 {
   border-radius: 50%;
 }
 @media only screen and (max-width: 36em) {
-  .offscreen-nav__close-btn {
+  .mobile-nav__close-btn {
     right: 0.8rem;
   }
 }
-.offscreen-nav__close-btn::before {
+.mobile-nav__close-btn::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -428,40 +436,17 @@ h6 {
   background-color: rgb(255, 183, 49);
   filter: blur(1rem);
 }
-.offscreen-nav__links > *:not(:last-child) {
+.mobile-nav__links > *:not(:last-child) {
   margin-bottom: 3rem;
 }
-.offscreen-nav__links--link {
+.mobile-nav__links--link {
   color: rgb(255, 183, 49);
   font-family: "Orbitron", sans-serif;
 }
 
-.scroller {
-  max-width: 100%;
-}
-.scroller[data-animated=true] {
-  overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, rgb(245, 245, 245) 20%, rgb(245, 245, 245) 80%, transparent);
-  mask: linear-gradient(90deg, transparent, rgb(245, 245, 245) 20%, rgb(245, 245, 245) 80%, transparent);
-}
-.scroller[data-animated=true] .scroller__inner {
-  overflow: hidden;
-  animation: scroll 30s linear infinite;
-  width: fit-content;
-}
-.scroller__inner {
-  overflow-x: scroll;
-  gap: 1rem;
-}
-.scroller__inner--icon {
-  height: 6rem;
-  background-color: rgba(255, 180, 40, 0.27);
-  border-radius: 1rem;
-  transition: background-color 0.25s ease-out;
-}
-.scroller__inner--icon:hover {
-  cursor: pointer;
-  background-color: rgba(255, 180, 40, 0.44);
+.navbar-scroll {
+  background-color: rgb(16, 16, 16);
+  box-shadow: 1px 2px 8px 3px rgba(255, 180, 40, 0.27);
 }
 
 .project-details-modal {
@@ -568,123 +553,18 @@ h6 {
   color: rgb(245, 245, 245);
 }
 
-.slider {
-  min-height: 36rem;
-  animation: fadeUp 0.7s ease-out 400ms forwards;
-}
-@media only screen and (max-width: 36em) {
-  .slider {
-    min-height: 38rem;
-  }
-}
-.slider .project {
-  position: absolute;
-  padding: 2.4rem;
-  gap: 2rem;
-  max-width: 32rem;
-  background-color: rgb(16, 16, 16);
-  border-radius: 2rem;
-  left: calc(50% - 16rem);
-  border: 1px solid rgb(187, 121, 0);
-  transition: all 0.5s ease-out;
-}
-@media only screen and (max-width: 36em) {
-  .slider .project {
-    max-width: 28rem;
-    height: 35rem;
-    left: calc(50% - 14rem);
-  }
-}
-.slider .project > * {
-  flex: 1 1 auto;
-}
-.slider .project__image {
-  width: 100%;
-  border-radius: 1rem;
-  overflow: hidden;
-}
-.slider .project__details--title {
-  color: rgb(255, 183, 49);
-  font-weight: 700;
-  font-size: 2.4rem;
-}
-.slider .project__details--description {
-  font-size: 1.2rem;
-  color: rgb(245, 245, 245);
-  letter-spacing: 1.1px;
-  line-height: 1.8;
-}
-.slider .project__details--cta {
-  gap: 1rem;
-}
-.slider .project__details--cta > * {
-  display: flex;
-  justify-content: center;
-  font-size: 2rem;
-  padding: 0.6rem 0;
-  border-radius: 1.2rem;
-  flex: 1 1 100%;
-  background-color: transparent;
-  border: 2px solid rgb(255, 183, 49);
-  color: rgb(255, 183, 49);
-  transition: all 0.25s ease-out;
-}
-.slider .project__details--cta > *:hover, .slider .project__details--cta > *:active {
-  color: rgb(245, 245, 245);
-  background-color: rgb(255, 183, 49);
-}
-.slider .project__details--cta a {
-  text-decoration: none;
-}
-.slider .project__details--in-progress {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0.8rem 0;
-  color: rgb(255, 183, 49);
-  border: 2px solid rgb(255, 183, 49);
-  font-size: 1.4rem;
-  border-radius: 1rem;
-}
-.slider .project__details--in-progress p {
-  margin-bottom: 0;
-}
-
-.slider-button {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  background-color: rgb(255, 183, 49);
-  color: rgb(245, 245, 245);
-  transition: background-color 0.25s ease-out;
-}
-.slider-button:active, .slider-button:hover {
-  background-color: rgb(255, 197, 90);
-}
-.slider-button.next {
-  right: 0.75rem;
-}
-
-.homepage-header {
-  background-image: url("../../assets/images/earth-tech.png");
-}
 @media only screen and (max-width: 62em) and (orientation: landscape) {
-  .homepage-header {
+  .header {
     padding: 6rem 0;
   }
 }
-.homepage-header .hero {
+.header .hero {
   z-index: 2;
 }
-.homepage-header .hero__role, .homepage-header .hero__description {
+.header .hero__role, .header .hero__description {
   letter-spacing: 1.1px;
 }
-.homepage-header .hero__role {
+.header .hero__role {
   gap: 1rem;
   isolation: isolate;
   padding: 1rem;
@@ -693,22 +573,23 @@ h6 {
   font-size: 0.6rem;
   background: rgb(16, 16, 16);
   animation: fadeUp 0.7s ease-out 200ms forwards;
+  position: relative;
 }
-.homepage-header .hero__role::before {
+.header .hero__role::before {
   content: "";
   position: absolute;
   inset: 0;
   padding: 2px;
   border-radius: inherit;
   background: linear-gradient(135deg, rgb(255, 183, 49), rgba(255, 183, 49, 0.1), rgb(255, 183, 49));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   z-index: -1;
   pointer-events: none;
 }
-.homepage-header .hero__role::after {
+.header .hero__role::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -718,35 +599,27 @@ h6 {
   z-index: -1;
   pointer-events: none;
 }
-.homepage-header .hero__role i {
+.header .hero__role i {
   color: rgb(255, 183, 49);
 }
-.homepage-header .hero__title {
+.header .hero__title {
   animation: fadeUp 0.7s ease-out 300ms forwards;
 }
-.homepage-header .hero__title::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to right, rgb(187, 121, 0), transparent 60%);
-  filter: blur(1rem);
-}
-.homepage-header .hero__description {
+.header .hero__description {
   animation: fadeUp 0.7s ease-out 400ms forwards;
 }
-.homepage-header .hero__description span {
+.header .hero__description span {
   color: rgb(255, 183, 49);
 }
 @media only screen and (max-width: 36em) {
-  .homepage-header .hero__description {
+  .header .hero__description {
     width: 75% !important;
   }
 }
-.homepage-header .hero__cta-buttons {
+.header .hero__cta-buttons {
   gap: 1rem;
 }
-.homepage-header .hero__cta-buttons > * {
+.header .hero__cta-buttons > * {
   cursor: pointer;
   outline: none;
   background-color: transparent;
@@ -755,11 +628,11 @@ h6 {
   z-index: 1;
   transition: all 0.15s ease-out;
 }
-.homepage-header .hero__cta-buttons > *:hover, .homepage-header .hero__cta-buttons > *:active {
+.header .hero__cta-buttons > *:hover, .header .hero__cta-buttons > *:active {
   background-color: rgb(255, 183, 49);
   color: rgb(245, 245, 245);
 }
-.homepage-header .hero__cta-buttons--download-cv {
+.header .hero__cta-buttons--download-cv {
   position: relative;
   border-radius: 2rem;
   padding-left: 2.2rem;
@@ -770,7 +643,7 @@ h6 {
   animation: fadeUp 0.7s ease-out 500ms forwards;
   z-index: 1;
 }
-.homepage-header .hero__cta-buttons--download-cv::before, .homepage-header .hero__cta-buttons--download-cv::after {
+.header .hero__cta-buttons--download-cv::before, .header .hero__cta-buttons--download-cv::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -781,192 +654,297 @@ h6 {
   z-index: -1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .homepage-header .hero__cta-buttons--download-cv::before, .homepage-header .hero__cta-buttons--download-cv::after {
+  .header .hero__cta-buttons--download-cv::before, .header .hero__cta-buttons--download-cv::after {
     animation: none;
   }
 }
-.homepage-header .hero__cta-buttons--download-cv::after {
+.header .hero__cta-buttons--download-cv::after {
   filter: blur(3.5rem);
 }
-.homepage-header .hero__cta-buttons--github, .homepage-header .hero__cta-buttons--linked-in {
+.header .hero__cta-buttons--github, .header .hero__cta-buttons--linked-in {
   color: rgb(245, 245, 245);
   min-width: 3.25rem;
   min-height: 3.25rem;
   border-radius: 50%;
   animation: fadeUp 0.7s ease-out 600ms forwards;
 }
-.homepage-header .hero__cta-buttons--linked-in {
+.header .hero__cta-buttons--linked-in {
   animation: fadeUp 0.7s ease-out 700ms forwards;
 }
 
-.resume-header {
-  background-image: url("../../assets/images/earth-tech.png");
-}
-@media only screen and (max-width: 62em) and (orientation: landscape) {
-  .resume-header {
-    padding: 6rem 0;
-  }
-}
-.resume-header .flex-container {
+#resume-section {
   gap: 1rem;
   z-index: 2;
 }
-.resume-header .flex-container > * {
-  flex: 1 1 100%;
+#resume-section .resume {
+  display: grid;
+  grid-template-areas: "intro strengths strengths" "skills skills experience";
+  grid-auto-columns: 1fr;
+  gap: 2rem;
 }
-.resume-header .flex-container .resume {
-  gap: 1rem;
-}
-.resume-header .flex-container .resume__heading {
-  animation: fadeUp 0.7s ease-out 300ms forwards;
-}
-.resume-header .flex-container .resume__heading::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to right, rgb(187, 121, 0), transparent 60%);
-  filter: blur(1rem);
-}
-.resume-header .flex-container .resume__subtext {
-  color: rgb(145, 145, 145);
-  letter-spacing: 1.1px;
-  animation: fadeUp 0.7s ease-out 400ms forwards;
-}
-.resume-header .flex-container .resume__subtext--highlight {
-  color: rgb(255, 183, 49);
-}
-.resume-header .flex-container .resume__tab-buttons {
-  gap: 1rem;
-}
-.resume-header .flex-container .resume__tab-buttons > * {
-  cursor: pointer;
-  background-color: transparent;
-  padding: 0.8rem 2rem;
-  outline: none;
-  border: 2px solid rgb(187, 121, 0);
-  width: 11rem;
-  max-width: 20rem;
-  border-radius: 2rem;
-  color: rgb(255, 183, 49);
-  font-family: "Orbitron", sans-serif;
-  font-weight: 700;
-  transition: all 0.15s ease-out;
-}
-@media only screen and (max-width: 36em) {
-  .resume-header .flex-container .resume__tab-buttons > * {
-    width: 24rem;
-    max-width: 30rem;
+@media only screen and (max-width: 62em) {
+  #resume-section .resume {
+    grid-template-areas: "intro experience" "strengths strengths" "skills skills";
   }
 }
-.resume-header .flex-container .resume__tab-buttons > *:hover, .resume-header .flex-container .resume__tab-buttons > *:active {
-  background-color: rgb(187, 121, 0);
-  color: rgb(245, 245, 245);
+@media only screen and (max-width: 36em) {
+  #resume-section .resume {
+    grid-template-areas: "intro" "strengths" "skills" "experience";
+  }
 }
-.resume-header .flex-container .resume__tab-buttons--button.active {
-  background-color: rgb(187, 121, 0);
-  color: rgb(245, 245, 245);
-}
-.resume-header .flex-container .resume__tab-buttons--button:nth-of-type(1) {
-  animation: fadeUp 0.7s ease-out 500ms forwards;
-}
-.resume-header .flex-container .resume__tab-buttons--button:nth-of-type(2) {
-  animation: fadeUp 0.7s ease-out 600ms forwards;
-}
-.resume-header .flex-container .resume__core-competencies {
-  display: flex;
-  flex-direction: column;
+#resume-section .resume__intro {
+  grid-area: intro;
   gap: 1rem;
 }
-.resume-header .flex-container .resume__core-competencies--item {
-  display: flex;
-  gap: 1rem;
-}
-.resume-header .flex-container .resume__core-competencies--item:nth-of-type(1) {
-  animation: fadeUp 0.7s ease-out 600ms forwards;
-}
-.resume-header .flex-container .resume__core-competencies--item:nth-of-type(2) {
-  animation: fadeUp 0.7s ease-out 700ms forwards;
-}
-.resume-header .flex-container .resume__core-competencies--item:nth-of-type(3) {
-  animation: fadeUp 0.7s ease-out 800ms forwards;
-}
-.resume-header .flex-container .resume__core-competencies--item--icon {
-  isolation: isolate;
-  width: 4rem;
-  height: 4rem;
-  font-size: 1.4rem;
-  border-radius: 1rem;
+#resume-section .resume__intro--description {
   color: rgb(245, 245, 245);
-  background: rgb(16, 16, 16);
+  letter-spacing: 1.1px;
+}
+#resume-section .resume__intro--subtext {
+  color: rgb(245, 245, 245);
+  letter-spacing: 1.1px;
+}
+#resume-section .resume__intro--subtext--highlight {
   color: rgb(255, 183, 49);
 }
-.resume-header .flex-container .resume__core-competencies--item--icon::before {
+#resume-section .resume__strengths {
+  grid-area: strengths;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  background-color: rgba(16, 16, 16, 0.63);
+  backdrop-filter: blur(1rem);
+  padding: 2rem;
+  position: relative;
+}
+#resume-section .resume__strengths::before {
   content: "";
   position: absolute;
   inset: 0;
   padding: 2px;
   border-radius: inherit;
   background: linear-gradient(135deg, rgb(255, 183, 49), rgba(255, 183, 49, 0.1), rgb(255, 183, 49));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   z-index: -1;
   pointer-events: none;
 }
-.resume-header .flex-container .resume__core-competencies--item--content p {
-  margin: 0;
-  letter-spacing: 1.1px;
-}
-.resume-header .flex-container .resume__core-competencies--item--content p:nth-of-type(2) {
-  color: rgb(145, 145, 145);
-}
-.resume-header .flex-container .tab-content {
-  backdrop-filter: blur(1rem) brightness(40%);
-  border-radius: 1rem;
-  overflow-y: auto;
-  animation: fadeUp 0.7s ease-out 900ms forwards;
-}
-@media only screen and (max-width: 36em) {
-  .resume-header .flex-container .tab-content {
-    max-width: 30rem;
-    max-height: 14.2rem;
+@media only screen and (max-width: 62em) {
+  #resume-section .resume__strengths {
+    gap: 2rem;
   }
 }
-.resume-header .flex-container .tab-content__tab {
-  display: none;
-  padding-left: 0.8rem;
-  padding-right: 0.8rem;
+@media only screen and (max-width: 36em) {
+  #resume-section .resume__strengths {
+    grid-template-columns: 1fr;
+  }
 }
-.resume-header .flex-container .tab-content__tab.active {
-  display: block;
+#resume-section .resume__strengths--item {
+  gap: 1rem;
+  color: rgb(245, 245, 245);
 }
-.resume-header .flex-container .tab-content__tab--heading {
+#resume-section .resume__strengths--item--icon {
+  height: 5rem;
+  width: 5rem;
+  color: rgb(255, 183, 49);
+  padding: 1rem;
+  position: relative;
+}
+#resume-section .resume__strengths--item--icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255, 183, 49), rgba(255, 183, 49, 0.1), rgb(255, 183, 49));
+  -webkit-mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  pointer-events: none;
+}
+#resume-section .resume__strengths--item--description {
+  letter-spacing: 1px;
+}
+#resume-section .resume__skills {
+  grid-area: skills;
+  padding: 2rem;
+  background-color: rgba(16, 16, 16, 0.63);
+  backdrop-filter: blur(1rem);
+  position: relative;
+}
+#resume-section .resume__skills::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255, 183, 49), rgba(255, 183, 49, 0.1), rgb(255, 183, 49));
+  -webkit-mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  pointer-events: none;
+}
+@media only screen and (max-width: 36em) {
+  #resume-section .resume__skills {
+    min-height: 25rem;
+  }
+}
+#resume-section .resume__skills--heading {
+  gap: 1rem;
+  color: rgb(245, 245, 245);
+}
+#resume-section .resume__skills--heading i {
   color: rgb(255, 183, 49);
 }
-.resume-header .flex-container .tab-content__tab--lead-paragraph {
-  letter-spacing: 1.1px;
+#resume-section .resume__skills--tab-buttons {
+  gap: 1rem;
+}
+@media only screen and (max-width: 36em) {
+  #resume-section .resume__skills--tab-buttons {
+    margin-bottom: 1rem;
+  }
+}
+#resume-section .resume__skills--tab-buttons > * {
+  position: relative;
+  gap: 0.6rem;
+  outline: none;
+  padding: 0.6rem 1rem;
+  border-radius: 3rem;
+  background-color: transparent;
+  color: rgb(245, 245, 245);
+  letter-spacing: 1px;
+  transition: all 0.15s ease-out;
+  z-index: 1;
+  position: relative;
+}
+#resume-section .resume__skills--tab-buttons > *::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255, 183, 49), rgba(255, 183, 49, 0.1), rgb(255, 183, 49));
+  -webkit-mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  pointer-events: none;
+}
+@media only screen and (max-width: 36em) {
+  #resume-section .resume__skills--tab-buttons > * {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+  }
+}
+#resume-section .resume__skills--tab-buttons > *:hover, #resume-section .resume__skills--tab-buttons > *:active, #resume-section .resume__skills--tab-buttons > *.active {
+  background-color: rgb(255, 183, 49);
+  color: rgb(16, 16, 16);
+}
+#resume-section .resume__skills--tab-buttons > *.active::before, #resume-section .resume__skills--tab-buttons > *.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  border-radius: inherit;
+  background: linear-gradient(var(--gradient-angle), rgb(211, 137, 0), rgb(254, 221, 144));
+  animation: rotation 5s linear infinite;
+  z-index: -1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #resume-section .resume__skills--tab-buttons > *.active::before, #resume-section .resume__skills--tab-buttons > *.active::after {
+    animation: none;
+  }
+}
+#resume-section .resume__skills--tabs {
+  flex-grow: 3;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-height: 13.8rem;
+  gap: 1rem;
+}
+#resume-section .resume__skills--tabs .skill__icon-wrapper {
+  width: 4rem;
+}
+#resume-section .resume__skills--tabs .skill__name {
+  color: rgb(245, 245, 245);
+  letter-spacing: 1px;
+}
+#resume-section .resume__experience {
+  grid-area: experience;
+  padding: 2rem;
+  background-color: rgba(16, 16, 16, 0.63);
+  backdrop-filter: blur(1rem);
+  position: relative;
+}
+#resume-section .resume__experience::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255, 183, 49), rgba(255, 183, 49, 0.1), rgb(255, 183, 49));
+  -webkit-mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  mask: linear-gradient(rgb(245, 245, 245) 0 0) content-box, linear-gradient(rgb(245, 245, 245) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  pointer-events: none;
+}
+#resume-section .resume__experience .timeline {
+  gap: 1rem;
+  padding-left: 6rem;
+  color: rgb(245, 245, 245);
+}
+#resume-section .resume__experience .timeline span {
+  letter-spacing: 0.8px;
+}
+#resume-section .resume__experience .timeline span:nth-of-type(1) {
+  color: rgb(255, 183, 49);
+}
+#resume-section .resume__experience .timeline::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.9rem;
+  left: 1.9rem;
+  width: 2px;
+  background: linear-gradient(to bottom, rgb(255, 183, 49), rgba(255, 183, 49, 0.3));
+}
+#resume-section .resume__experience .timeline__marker {
+  top: 0.5rem;
+  left: -4.9rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 4px solid rgb(255, 183, 49);
+  border-radius: 50%;
+  background-color: rgb(10, 10, 86);
+  box-shadow: 0 0 5px rgb(255, 183, 49), 0 0 12px rgba(255, 180, 40, 0.44);
+}
+@media only screen and (max-width: 62em) and (orientation: landscape) {
+  #resume-section {
+    padding: 6rem 0;
+  }
 }
 
 .typed-cursor {
   color: rgb(245, 245, 245);
 }
 
-.projects-header {
-  background-image: url("../../assets/images/earth-tech.png");
-}
-@media only screen and (max-width: 62em) and (orientation: landscape) {
-  .projects-header {
-    padding: 6rem 0;
-  }
-}
-.projects-header .projects-container {
+#projects-section {
   z-index: 2;
 }
-
-.contact-header {
-  background-image: url("../../assets/images/earth-tech.png");
+@media only screen and (max-width: 62em) and (orientation: landscape) {
+  #projects-section {
+    padding: 6rem 0;
+  }
 }
 @media only screen and (max-width: 62em) and (orientation: landscape) {
   .contact-header {
@@ -1078,11 +1056,11 @@ h6 {
 }
 
 .wave-container {
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 200px;
+  height: 120px;
   overflow: hidden;
   pointer-events: none;
   z-index: 1;

@@ -1,44 +1,64 @@
 import projectsData from "./projects-data.js";
 import renderPerformancesChart from "./chart.js";
 
-import { renderProjectCtaMarkup } from "./project-cta.js";
-
-const sliderContainer = document.querySelector(".slider");
+const projectsContainer = document.querySelector(".projects__container");
 
 function renderProjectsMarkup() {
-  sliderContainer.innerHTML = "";
+  projectsContainer.innerHTML = "";
 
   const markup = projectsData
     .map((project) => {
       return `
-      <div class="project d-flex flex-column" data-project-id="${project.id}">
-        <div class="project__image">
+      <div class="projects__container--item d-flex flex-column rounded-5" data-project-id=${project.id}>
+        <div
+          class="projects__container--item--image rounded-4 overflow-hidden"
+        >
           <img
             src="./assets/images/${project.image}"
-            class="w-100"
-            alt="${project.title} Image"
+            class="w-100 h-100 object-fit-cover"
+            alt=""
           />
         </div>
-        <div class="project__details">
-          <h2 class="project__details--title text-center mb-3">
-            ${project.title}
-          </h2>
-          <p class="project__details--description text-center mb-4">
-            ${project.excerpt}
-          </p>
-
-          ${project.inProgress ? '<div class="project__details--in-progress"><p>In progress...</p></div>' : renderProjectCtaMarkup(project.links.liveVersion, project.links.sourceCode)}
-          
+        <h3 class="projects__container--item--heading m-0">
+          ${project.title}
+        </h3>
+        <div
+          class="projects__container--item--links d-flex align-items-center mt-2"
+        >
+          <a
+            href="${project.links.liveVersion}"
+            class="d-flex justify-content-center align-items-center rounded-5 fs-6 fw-bold"
+            target="_blank"
+            rel="noopener"
+            ><i
+              class="fa-solid fa-arrow-up-right-from-square"
+              aria-hidden="true"
+            ></i>
+            <span>Live Version</span></a
+          >
+          <a
+            href="${project.links.sourceCode}"
+            class="d-flex justify-content-center align-items-center rounded-5 fs-6 fw-bold"
+            target="_blank"
+            rel="noopener"
+            ><i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub</span></a
+          >
+          <button
+            class="project-details-button rounded-5 fs-6 fw-bold"
+            aria-label="Project details modal"
+            ><i class="fa-solid fa-circle-info" aria-hidden="true"></i
+          ></button>
         </div>
       </div>
     `;
     })
     .join("");
 
-  sliderContainer.insertAdjacentHTML("afterbegin", markup);
+  projectsContainer.insertAdjacentHTML("afterbegin", markup);
 }
 
-function renderTechnologiesMarkup(technologies) {
+function renderModalTechnologiesMarkup(technologies) {
   const markup = technologies
     .map((technology) => {
       return `
@@ -59,9 +79,10 @@ function renderProjectDetailsModalMarkup() {
   );
   const projectDetailsModalContent = document.querySelector(".modal-content");
 
-  sliderContainer.addEventListener("click", (e) => {
-    if (e.target.closest(".project__details--cta--info")) {
+  projectsContainer.addEventListener("click", (e) => {
+    if (e.target.closest(".project-details-button")) {
       projectDetailsModalContent.innerHTML = "";
+      console.log(e.target);
 
       const projectDetailsBtn = e.target;
       const projectId =
@@ -87,7 +108,7 @@ function renderProjectDetailsModalMarkup() {
                 Technologies Used
               </h2>
               <div class="project-modal__technologies--icons d-flex flex-wrap">
-                ${renderTechnologiesMarkup(projectDisplayed.technologies)}
+                ${renderModalTechnologiesMarkup(projectDisplayed.technologies)}
               </div>
             </section>
             <section class="project-modal__mockups">

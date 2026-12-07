@@ -6,8 +6,79 @@
   }
 
   .projects {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+
     &__heading {
       @extend %main-heading;
+    }
+
+    &__container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+
+      &--item {
+        gap: 0.4rem;
+        padding: 2rem;
+        color: $color-white;
+        background-color: $color-black-transparent;
+        backdrop-filter: blur(1rem);
+
+        @include gradient-border;
+
+        &--image {
+          height: 8.6rem;
+        }
+
+        &--heading {
+          font-family: $font-secondary;
+        }
+
+        &--links {
+          gap: 1rem;
+
+          & > *:not(:last-child) {
+            flex: 1;
+          }
+
+          & > * {
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            gap: 0.2rem;
+
+            &:first-child {
+              color: $color-black;
+              transition: color 0.25s ease-out;
+
+              @include animated-gradient-glow;
+
+              &:hover,
+              &:active {
+                color: $color-white;
+              }
+            }
+
+            &:not(:first-child) {
+              color: $color-white;
+              transition: all 0.25s ease-out;
+
+              @include gradient-border;
+
+              &:hover,
+              &:active {
+                background-color: $color-primary;
+                color: $color-black;
+              }
+            }
+
+            &:last-child {
+              background-color: transparent;
+              border: none;
+            }
+          }
+        }
+      }
     }
   }
 }

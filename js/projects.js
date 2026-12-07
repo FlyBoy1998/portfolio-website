@@ -1,4 +1,4 @@
-import projectsData from "./projects-data.js";
+import { projectsData } from "./constants/data.js";
 import renderPerformancesChart from "./chart.js";
 
 const projectsContainer = document.querySelector(".projects__container");

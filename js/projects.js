@@ -1,5 +1,7 @@
-import { projectsData } from "./constants/data.js";
-import renderPerformancesChart from "./chart.js";
+import { lighthouseLabels, projectsData } from "./constants/data.js";
+import { renderPerformancesChart } from "./chart.js";
+
+import { Dialog } from "./bootstrap.bundle.min.js";
 
 const projectsContainer = document.querySelector(".projects__container");
 
@@ -74,64 +76,95 @@ function renderModalTechnologiesMarkup(technologies) {
 }
 
 function renderProjectDetailsModalMarkup() {
-  const projectDetailsModal = new bootstrap.Modal(
-    document.getElementById("project-details-modal"),
-  );
-  const projectDetailsModalContent = document.querySelector(".modal-content");
+  const projectDetailsDialog = new Dialog("#project-details-dialog");
+  const projectDetailsModalContent = document.querySelector(".dialog-content");
 
   projectsContainer.addEventListener("click", (e) => {
     if (e.target.closest(".project-details-button")) {
       projectDetailsModalContent.innerHTML = "";
-      console.log(e.target);
 
       const projectDetailsBtn = e.target;
-      const projectId =
-        +projectDetailsBtn.closest("[data-project-id]").dataset.projectId;
-      const projectDisplayed = projectsData[projectId - 1];
+      const projectId = Number(
+        projectDetailsBtn.closest("[data-project-id]").dataset.projectId,
+      );
+      const selectedProject = projectsData.find(
+        (project) => project.id === projectId,
+      );
 
       const markup = `
-        <div class="modal-header">
-            <h1 class="modal-title display-6" id="project-details-modal-label">
-              ${projectDisplayed.title}
+          <div class="dialog-header d-flex justify-content-between align-items-center ">
+            <h1 class="dialog-title display-6" id="project-details-dialog-label">
+              ${selectedProject.title}
             </h1>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close modal"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close dialog"></button>
           </div>
-          <div class="modal-body project-modal">
-            <section class="project-modal__details">
-              <h2 class="project-modal__details--title">Details</h2>
-              <p class="project-modal__details--description m-0">
-                ${projectDisplayed.description}
+          <div class="dialog-body">
+            <section class="dialog-body__details">
+              <h2 class="dialog-body__details--title">Details</h2>
+              <p class="dialog-body__details--description m-0">
+                ${selectedProject.description}
               </p>
             </section>
-            <section class="project-modal__technologies">
-              <h2 class="project-modal__technologies--title">
+            <section class="dialog-body__technologies">
+              <h2 class="dialog-body__technologies--title">
                 Technologies Used
               </h2>
-              <div class="project-modal__technologies--icons d-flex flex-wrap">
-                ${renderModalTechnologiesMarkup(projectDisplayed.technologies)}
+              <div class="dialog-body__technologies--icons d-flex flex-wrap">
+                ${renderModalTechnologiesMarkup(selectedProject.technologies)}
               </div>
             </section>
-            <section class="project-modal__mockups">
+            <section class="dialog-body__mockups d-flex flex-column">
               <h2>Multi Device Mockups</h2>
-              <img src="./assets/images/${
-                projectDisplayed.mockups
-              }" class="object-fit-cover" alt="${
-                projectDisplayed.title
-              } multi device mockups">
+              <div class='w-100'>
+                <img src="./assets/images/${
+                  selectedProject.mockups
+                }" class="w-100 h-100 object-fit-cover" alt="${
+                  selectedProject.title
+                } multi device mockups">
+              </div>
             </section>
-            <section class="project-modal__performances">
+            <section class="dialog-body__performances">
               <h2>Lighthouse Audit Summary</h2>
-              <canvas id="performances-chart"></canvas>
+              <div class='lighthouse'>
+                <div class='lighthouse__item'>
+                  <div class='lighthouse__chart position-relative d-flex align-items-center'>
+                    <canvas id='performance-chart'></canvas>
+                    <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[0]}</span>
+                  </div>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-bolt-lightning" aria-hidden='true'></i> <span>Performance</span></h3>
+                </div>
+                <div class='lighthouse__item'>
+                  <div class='lighthouse__chart position-relative d-flex align-items-center'>
+                    <canvas id='accessibility-chart'></canvas>
+                    <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[1]}</span>
+                  </div>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-person" aria-hidden='true'></i> <span>Accessibility</span></h3>
+                </div>
+                <div class='lighthouse__item'>
+                  <div class='lighthouse__chart position-relative d-flex align-items-center'>
+                    <canvas id='best-practices-chart'></canvas>
+                    <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[2]}</span>
+                  </div>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-gauge-high" aria-hidden='true'></i> <span>Best Practices</span></h3>
+                </div>
+                <div class='lighthouse__item'>
+                  <div class='lighthouse__chart position-relative d-flex align-items-center'>
+                    <canvas id='seo-chart'></canvas>
+                    <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[3]}</span>
+                  </div>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-magnifying-glass" aria-hidden='true'></i> <span>SEO</span></h3>
+                </div>
+              </div>
             </section>
-            <section class="project-modal__cta-links d-flex flex-column flex-sm-row">
+            <section class="dialog-body__cta-links d-flex flex-column flex-sm-row">
               <a href="${
-                projectDisplayed.links.liveVersion
-              }" class="project-modal__cta-links--live-version text-center" target="_blank" rel="noopener">
+                selectedProject.links.liveVersion
+              }" class="dialog-body__cta-links--live-version text-center" target="_blank" rel="noopener">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Version
               </a>
               <a href="${
-                projectDisplayed.links.sourceCode
-              }" class="project-modal__cta-links--source-code text-center" target="_blank" rel="noopener">
+                selectedProject.links.sourceCode
+              }" class="dialog-body__cta-links--source-code text-center" target="_blank" rel="noopener">
                 <i class="fa-brands fa-github"></i> Source Code
               </a>
             </section>
@@ -139,8 +172,8 @@ function renderProjectDetailsModalMarkup() {
       `;
 
       projectDetailsModalContent.insertAdjacentHTML("afterbegin", markup);
-      renderPerformancesChart(projectDisplayed);
-      projectDetailsModal.show();
+      renderPerformancesChart(selectedProject, lighthouseLabels);
+      projectDetailsDialog.show();
     }
   });
 }

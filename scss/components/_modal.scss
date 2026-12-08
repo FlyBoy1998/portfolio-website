@@ -1,8 +1,53 @@
-.project-details-modal {
-  background-color: $color-black;
-  border-radius: 2rem;
+#project-details-dialog {
+  display: none;
+  opacity: 0;
+  translate: 0 -3rem;
 
-  .modal-title {
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+
+  inset: 0;
+  margin: auto;
+  border-radius: 2rem;
+  width: min(90%, 120rem);
+  max-width: none;
+  max-height: 90vh;
+  padding: 1rem;
+  background-color: $color-black;
+
+  &[open] {
+    display: block;
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -3rem;
+    }
+  }
+
+  &.hiding {
+    opacity: 0;
+    translate: 0 -3rem;
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  .dialog-title {
     font-weight: 700;
     color: $color-primary;
   }
@@ -10,7 +55,6 @@
   h2 {
     color: $color-primary;
     font-weight: 700;
-    margin-bottom: 1.2rem;
   }
 
   .btn-close {
@@ -18,16 +62,15 @@
       hue-rotate(322deg) brightness(105%) contrast(101%);
   }
 
-  .project-modal {
+  .dialog-body {
     display: grid;
     grid-template-areas:
-      "details details"
+      "details mockups"
       "performance mockups"
       "technologies technologies"
       "links links";
     grid-auto-columns: 1fr;
-    row-gap: 5rem;
-    column-gap: 8rem;
+    gap: 4rem;
 
     @include respond(tab-land) {
       grid-template-areas:
@@ -52,28 +95,39 @@
       &--description {
         color: $color-white;
         font-size: 1.3rem;
-        line-height: 2;
-        letter-spacing: 1.1px;
+        letter-spacing: 0.8px;
       }
     }
 
     &__performances {
-      #performances-chart {
-        width: 100% !important;
+      .lighthouse {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        &__item {
+          h3 {
+            gap: 0.6rem;
+            font-family: $font-secondary;
+            color: $color-white;
+          }
+        }
+
+        &__chart {
+          height: 7rem;
+        }
+
+        &__score {
+          inset: 0;
+          color: $color-white;
+        }
       }
     }
 
     &__mockups {
       grid-area: mockups;
 
-      img {
-        width: 80%;
-
-        @include respond(phone-port) {
-          display: block;
-          margin: 0 auto;
-          width: 100%;
-        }
+      div {
+        flex-grow: 1;
       }
     }
 
@@ -107,7 +161,7 @@
 
       & > * {
         text-decoration: none;
-        font-family: "Orbitron", sans-serif;
+        font-family: $font-primary;
         font-size: 1.4rem;
         color: $color-primary;
         padding: 0.8rem 1.8rem;

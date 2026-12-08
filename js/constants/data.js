@@ -258,3 +258,22 @@ export const projectsData = [
     image: "gm-solutions.jpg",
   },
 ];
+
+export const lighthouseLabels = [
+  {
+    id: "performance-chart",
+    color: "#00e676",
+  },
+  {
+    id: "accessibility-chart",
+    color: "#03a9f4",
+  },
+  {
+    id: "best-practices-chart",
+    color: "#ffb428",
+  },
+  {
+    id: "seo-chart",
+    color: "#c44dff",
+  },
+];

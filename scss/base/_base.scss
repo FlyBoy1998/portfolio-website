@@ -27,6 +27,10 @@ html {
   @include respond(desktop-large) {
     font-size: 100%;
   }
+
+  &.dialog-open {
+    overflow: hidden;
+  }
 }
 
 @property --gradient-angle {

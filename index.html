@@ -370,17 +370,13 @@
       </section>
     </main>
 
-    <div
-      class="modal fade"
-      id="project-details-modal"
-      tabindex="-1"
-      aria-labelledby="project-details-modal-label"
-      aria-hidden="true"
+    <dialog
+      class="dialog dialog-2xl"
+      id="project-details-dialog"
+      aria-labelledby="project-details-dialog-label"
     >
-      <div class="modal-dialog modal-dialog-centered modal-xl">
-        <div class="modal-content project-details-modal p-4"></div>
-      </div>
-    </div>
+      <div class="dialog-content project-details-dialog p-4"></div>
+    </dialog>
 
     <!-- Scripts -->
     <script
@@ -388,7 +384,7 @@
       type="text/javascript"
     ></script>
     <script src="./js/finisher-header.js" type="text/javascript"></script>
-    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/bootstrap.bundle.min.js" type="module"></script>
     <script src="./js/dynamic-styling.js"></script>
     <script src="https://unpkg.com/@popperjs/core@2"></script>
     <script src="https://unpkg.com/tippy.js@6"></script>

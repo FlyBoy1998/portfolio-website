@@ -372,51 +372,81 @@
       <!-- Contact section -->
       <section
         id="contact-section"
-        class="section d-flex flex-column flex-sm-row align-items-center position-relative min-vh-100"
+        class="section d-flex flex-column flex-md-row align-items-center position-relative min-vh-100"
       >
         <div
-          class="main-content d-flex flex-column align-items-center align-items-sm-start mt-5 mt-sm-0"
+          class="contact d-flex flex-column align-items-center align-items-sm-start mt-5 mt-sm-0"
         >
-          <h1 class="contact-heading fade-up-initial">Get in touch</h1>
-          <address class="contact-details d-flex flex-column">
-            <div class="contact-details__item fade-up-initial">
-              <div class="contact-details__item--icon">
-                <i class="fa-solid fa-envelope fs-3"></i>
+          <div class="contact__intro">
+            <h1 class="contact__heading">Get in touch</h1>
+            <p class="contact__description fs-5">
+              Have a project in mind, a question or just want to say hello? I
+              would be happy to hear from you.
+            </p>
+          </div>
+
+          <div class="contact__info d-flex flex-column w-100">
+            <div
+              class="contact__info--item d-flex align-items-center p-4 rounded-4"
+            >
+              <div class="contact__info--icon">
+                <i class="fa-solid fa-envelope fs-2" aria-hidden="true"></i>
               </div>
-              <div class="contact-details__item--content d-flex flex-column">
-                <p class="contact-details__item--content--label m-0">Email</p>
-                <p class="contact-details__item--content--text m-0">
+              <div class="contact__info--content">
+                <p class="contact__info--title m-0 fs-5">Email</p>
+                <p class="contact__info--link m-0 fs-5">
                   mironflorin123@yahoo.com
                 </p>
               </div>
             </div>
-            <div class="contact-details__item fade-up-initial">
-              <div class="contact-details__item--icon">
-                <i class="fa-solid fa-phone fs-3"></i>
+            <div
+              class="contact__info--item d-flex align-items-center p-4 rounded-4"
+            >
+              <div class="contact__info--icon">
+                <i class="fa-solid fa-phone fs-2" aria-hidden="true"></i>
               </div>
-              <div class="contact-details__item--content d-flex flex-column">
-                <p class="contact-details__item--content--label m-0">
-                  Phone number
-                </p>
-                <p class="contact-details__item--content--text m-0">
-                  +44 751 418 3583
-                </p>
+              <div class="contact__info--content">
+                <p class="contact__info--title m-0 fs-5">Phone</p>
+                <p class="contact__info--link m-0 fs-5">+44 751 418 3583</p>
               </div>
             </div>
-          </address>
+          </div>
+
+          <div class="contact__socials d-flex">
+            <a
+              href="https://github.com/FlyBoy1998"
+              class="contact__socials--link"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub Link"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/florin-miron-45787738b/"
+              class="contact__socials--link"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn Link"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div>
         </div>
 
-        <div class="form-section">
+        <div class="form-container d-flex flex-column p-5 rounded-5">
+          <h2 class="form-container__heading fw-bold">
+            <i class="fa-regular fa-comment-dots"></i> Send a message
+          </h2>
           <form
-            class="contact-form fade-up-initial p-4"
+            class="contact-form fade-up-initial"
             action=""
             name="contact"
             netlify
           >
             <div class="row">
               <div class="col-12 col-lg-6 mb-3">
-                <label for="name" class="form-label contact-form__label"
-                  >Name</label
+                <label for="name" class="form-label contact-form__label fs-5"
+                  ><i class="fa-solid fa-user" aria-hidden="true"></i>&nbsp;
+                  Name</label
                 >
                 <input
                   type="text"
@@ -429,8 +459,9 @@
                 />
               </div>
               <div class="col-12 col-lg-6 mb-3">
-                <label for="email" class="form-label contact-form__label"
-                  >Email address</label
+                <label for="email" class="form-label contact-form__label fs-5"
+                  ><i class="fa-solid fa-envelope" aria-hidden="true"></i>&nbsp;
+                  Email address</label
                 >
                 <input
                   type="email"
@@ -443,8 +474,9 @@
                 />
               </div>
               <div class="col-12 mb-3">
-                <label for="subject" class="form-label contact-form__label"
-                  >Subject</label
+                <label for="subject" class="form-label contact-form__label fs-5"
+                  ><i class="fa-solid fa-tag" aria-hidden="true"></i>&nbsp;
+                  Subject</label
                 >
                 <input
                   type="text"
@@ -456,8 +488,9 @@
                 />
               </div>
               <div class="col-12 mb-4">
-                <label for="message" class="form-label contact-form__label"
-                  >Message</label
+                <label for="message" class="form-label contact-form__label fs-5"
+                  ><i class="fa-solid fa-message" aria-hidden="true"></i>&nbsp;
+                  Message</label
                 >
                 <textarea
                   class="form-control contact-form__textarea"
@@ -470,8 +503,11 @@
                 ></textarea>
               </div>
             </div>
-            <button type="submit" class="contact-form__submit-btn py-2">
-              Submit
+            <button
+              type="submit"
+              class="contact-form__submit-btn w-100 fw-bold border-0"
+            >
+              <i class="fa-solid fa-paper-plane"></i>&nbsp; Send Message
             </button>
           </form>
         </div>

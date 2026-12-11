@@ -30,7 +30,7 @@ function hideMobileNav() {
   removeFadeLeftAnimation();
 }
 
-function setTippyProps(element, theme, content) {
+function setTippyProps({ element, theme = "primary", content }) {
   tippy(element, {
     content,
     placement: "bottom",
@@ -40,39 +40,10 @@ function setTippyProps(element, theme, content) {
 }
 
 function setTippyTooltips() {
-  if (page === "homepage") {
-    const githubLink = document.querySelector(".hero__cta-buttons--github");
-    const linkedInLink = document.querySelector(
-      ".hero__cta-buttons--linked-in",
-    );
-    setTippyProps(githubLink, "primary", "GitHub");
-    setTippyProps(linkedInLink, "primary", "LinkedIn");
-  }
-
-  if (page === "resume") {
-    const skillsDetailsBtn = document.querySelector(
-      ".scroller__skills-details-btn",
-    );
-    setTippyProps(skillsDetailsBtn, "secondary", "Skills Details");
-  }
-
-  if (page === "projects") {
-    const projectsContainer = document.querySelector(".projects-container");
-    projectsContainer.addEventListener("mouseover", (e) => {
-      if (e.target.classList.contains("project__details--cta--live-version")) {
-        const liveVersionLink = e.target;
-        setTippyProps(liveVersionLink, "primary", "Live Version");
-      }
-      if (e.target.classList.contains("project__details--cta--source-code")) {
-        const sourceCodeLink = e.target;
-        setTippyProps(sourceCodeLink, "primary", "Source Code");
-      }
-      if (e.target.classList.contains("project__details--cta--info")) {
-        const sourceCodeLink = e.target;
-        setTippyProps(sourceCodeLink, "primary", "Project Info");
-      }
-    });
-  }
+  const githubLink = document.querySelector(".hero__cta-buttons--github");
+  const linkedInLink = document.querySelector(".hero__cta-buttons--linked-in");
+  setTippyProps({ element: githubLink, content: "GitHub" });
+  setTippyProps({ element: linkedInLink, content: "LinkedIn" });
 }
 
 hamburgerBtn.addEventListener("click", displayMobileNav);

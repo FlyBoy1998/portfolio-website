@@ -2,7 +2,7 @@ const page = document.body.dataset.page;
 const hamburgerBtn = document.getElementById("hamburger-btn");
 const mobileNav = document.getElementById("mobile-nav");
 const mobileNavCloseBtn = document.querySelector(".mobile-nav__close-btn");
-const mobileNavLinks = document.querySelectorAll(".mobile-nav__links--link");
+const mobileNavLinks = document.querySelectorAll(".mobile-nav__links li");
 
 function addFadeLeftAnimation() {
   let animationDelay = 0.2;

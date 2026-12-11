@@ -66,7 +66,7 @@ function renderModalTechnologiesMarkup(technologies) {
       return `
       <div class="d-flex flex-column align-items-center">
         <img src="./assets/images/${technology.technologyIcon}" class="w-100" alt="${technology.technologyName} Icon">
-        <p class="text-center m-0">${technology.technologyName}</p>
+        <p class="text-center m-0 fs-6">${technology.technologyName}</p>
       </div>
     `;
     })

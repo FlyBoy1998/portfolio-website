@@ -89,43 +89,81 @@
       </div>
     </nav>
     <!-- Mobile navigation -->
-    <nav id="mobile-nav" class="mobile-nav position-fixed h-100">
-      <button
-        class="mobile-nav__close-btn position-absolute"
-        aria-label="Off-screen Navigation Close Button"
-      >
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <ul class="list-unstyled mobile-nav__links">
-        <li>
-          <a
-            href="#"
-            class="mobile-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
-            >Home</a
+    <nav id="mobile-nav" class="mobile-nav position-fixed">
+      <div class="container h-100">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <a
+              href="#"
+              class="mobile-nav__logo text-decoration-none fs-1 fw-bold"
+              >Florin <span>.</span></a
+            >
+          </div>
+          <button
+            class="mobile-nav__close-btn"
+            aria-label="Off-screen Navigation Close Button"
           >
-        </li>
-        <li>
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <ul
+          class="mobile-nav__links list-unstyled d-flex flex-column justify-content-center align-items-center"
+        >
+          <li class="w-100 rounded-4 fade-left-initial">
+            <a
+              href="#"
+              class="mobile-nav__links--link d-flex justify-content-between align-items-center text-decoration-none fw-bold"
+              ><span>Home</span>
+              <i class="fa-regular fa-house" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li class="w-100 rounded-4 fade-left-initial">
+            <a
+              href="#resume-section"
+              class="mobile-nav__links--link d-flex justify-content-between align-items-center text-decoration-none fw-bold"
+              ><span>Resume</span
+              ><i class="fa-regular fa-clipboard" aria-hidden="true"></i
+            ></a>
+          </li>
+          <li class="w-100 rounded-4 fade-left-initial">
+            <a
+              href="#projects-section"
+              class="mobile-nav__links--link d-flex justify-content-between align-items-center text-decoration-none fw-bold"
+              ><span>Projects</span
+              ><i class="fa-solid fa-code" aria-hidden="true"></i
+            ></a>
+          </li>
+          <li class="w-100 rounded-4 fade-left-initial">
+            <a
+              href="#contact-section"
+              class="mobile-nav__links--link d-flex justify-content-between align-items-center text-decoration-none fw-bold"
+              ><span>Contact</span
+              ><i class="fa-regular fa-envelope" aria-hidden="true"></i
+            ></a>
+          </li>
+        </ul>
+        <div
+          class="mobile-nav__social d-flex justify-content-center align-items-center"
+        >
           <a
-            href="#resume-section"
-            class="mobile-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
-            >Resume</a
-          >
-        </li>
-        <li>
+            href="https://github.com/FlyBoy1998"
+            class="mobile-nav__social--link text-decoration-none"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub Link"
+            ><i class="fa-brands fa-github" aria-hidden="true"></i
+          ></a>
           <a
-            href="#projects-section"
-            class="mobile-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
-            >Projects</a
+            href="https://www.linkedin.com/in/florin-miron-45787738b/"
+            class="mobile-nav__social--link text-decoration-none"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn Link"
           >
-        </li>
-        <li>
-          <a
-            href="#contact-section"
-            class="mobile-nav__links--link fade-left-initial d-inline-block text-decoration-none fs-1 fw-bold"
-            >Contact</a
-          >
-        </li>
-      </ul>
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i
+          ></a>
+        </div>
+      </div>
     </nav>
     <header
       class="header min-vh-100 d-flex align-items-center position-relative"

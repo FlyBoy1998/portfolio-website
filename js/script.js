@@ -2,12 +2,13 @@ const page = document.body.dataset.page;
 const hamburgerBtn = document.getElementById("hamburger-btn");
 const mobileNav = document.getElementById("mobile-nav");
 const mobileNavCloseBtn = document.querySelector(".mobile-nav__close-btn");
-const mobileNavLinks = document.querySelectorAll(".mobile-nav__links li");
+const mobileNavListItems = document.querySelectorAll(".mobile-nav__links li");
+const mobileNavLinks = document.querySelectorAll(".mobile-nav__links--link");
 
 function addFadeLeftAnimation() {
   let animationDelay = 0.2;
 
-  mobileNavLinks.forEach((link) => {
+  mobileNavListItems.forEach((link) => {
     link.classList.add("fade-left");
     link.style.animation = `fadeLeft 0.6s ease-out ${animationDelay}s 1 normal forwards running`;
     animationDelay += 0.2;
@@ -15,7 +16,7 @@ function addFadeLeftAnimation() {
 }
 
 function removeFadeLeftAnimation() {
-  mobileNavLinks.forEach((link) => (link.style.animation = ""));
+  mobileNavListItems.forEach((link) => (link.style.animation = ""));
 }
 
 function displayMobileNav() {
@@ -45,6 +46,8 @@ function setTippyTooltips() {
   setTippyProps({ element: githubLink, content: "GitHub" });
   setTippyProps({ element: linkedInLink, content: "LinkedIn" });
 }
+
+mobileNavLinks.forEach((link) => link.addEventListener("click", hideMobileNav));
 
 hamburgerBtn.addEventListener("click", displayMobileNav);
 mobileNavCloseBtn.addEventListener("click", hideMobileNav);

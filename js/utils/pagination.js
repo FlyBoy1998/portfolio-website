@@ -28,9 +28,7 @@ export function getPaginationPages(totalPages, currentPage) {
   ];
 }
 
-export function pagination(data = []) {
-  let currentPage = 1;
-
+export function pagination(currentPage, data = []) {
   const itemsPerPage = 6;
   const totalPages = Math.ceil(data.length / itemsPerPage);
   const currentData = data.slice(

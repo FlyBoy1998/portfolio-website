@@ -1,0 +1,55 @@
+.pagination {
+  padding: 1rem;
+
+  &__buttons {
+    gap: 1rem;
+  }
+
+  &__prev,
+  &__next {
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid $color-primary;
+    border-radius: 1rem;
+    background-color: transparent;
+    color: $color-primary;
+    transition: background-color 0.25s ease-out;
+
+    &:active,
+    &:hover {
+      background-color: $color-primary;
+      color: $color-black;
+    }
+  }
+
+  &__page-buttons {
+    gap: 1rem;
+
+    &--button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid $color-gray-light;
+      border-radius: 1rem;
+      background-color: transparent;
+      color: $color-white;
+      transition: colors 0.25s ease-out;
+
+      &.active,
+      &:active,
+      &:hover {
+        background-color: $color-primary;
+        color: $color-black;
+        border-color: $color-primary;
+      }
+    }
+
+    &--dots {
+      align-items: end;
+      background-color: transparent;
+      color: $color-white;
+    }
+  }
+}

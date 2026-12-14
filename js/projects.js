@@ -2,13 +2,21 @@ import { lighthouseLabels, projectsData } from "./constants/data.js";
 import { renderPerformancesChart } from "./chart.js";
 
 import { Dialog } from "./bootstrap.bundle.min.js";
+import { getPaginationPages, pagination } from "./utils/pagination.js";
 
 const projectsContainer = document.querySelector(".projects__container");
+const paginationContainer = document.querySelector(".pagination");
+const paginationPageButtons = document.querySelector(
+  ".pagination__page-buttons",
+);
+
+let currentPage = 1;
 
 function renderProjectsMarkup() {
   projectsContainer.innerHTML = "";
+  const { currentData } = pagination(currentPage, projectsData);
 
-  const markup = projectsData
+  const markup = currentData
     .map((project) => {
       return `
       <div class="projects__container--item d-flex flex-column rounded-5" data-project-id=${project.id}>
@@ -58,6 +66,39 @@ function renderProjectsMarkup() {
     .join("");
 
   projectsContainer.insertAdjacentHTML("afterbegin", markup);
+}
+
+function setCurrentPage(selectedPage) {
+  currentPage = selectedPage;
+  renderPaginationMarkup();
+  renderProjectsMarkup();
+}
+
+export function renderPaginationMarkup() {
+  paginationPageButtons.innerHTML = "";
+
+  const { totalPages } = pagination(currentPage, projectsData);
+  const pages = getPaginationPages(totalPages, currentPage);
+
+  const markup = pages
+    .map((page) => {
+      if (page === "...") {
+        return `<span class='pagination__page-buttons--dots fw-bold'>...</span>`;
+      }
+
+      return `<button type='button' class='pagination__page-buttons--button fs-6 fw-bold ${page === currentPage ? "active" : ""}' data-page=${page}>${page}</button>`;
+    })
+    .join("");
+
+  paginationPageButtons.insertAdjacentHTML("afterbegin", markup);
+}
+
+function handlePageChange(e) {
+  const button = e.target.closest("[data-page]");
+
+  if (!button) return;
+
+  setCurrentPage(Number(button.dataset.page));
 }
 
 function renderModalTechnologiesMarkup(technologies) {
@@ -178,5 +219,8 @@ function renderProjectDetailsModalMarkup() {
   });
 }
 
+paginationContainer.addEventListener("click", handlePageChange);
+
 renderProjectDetailsModalMarkup();
 renderProjectsMarkup();
+renderPaginationMarkup();

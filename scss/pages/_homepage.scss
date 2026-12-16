@@ -9,6 +9,7 @@
     &__role,
     &__description {
       letter-spacing: 1.1px;
+      color: $color-white;
     }
 
     &__role {
@@ -16,8 +17,6 @@
       isolation: isolate;
       padding: 1rem;
       border-radius: 3rem;
-      color: $color-white;
-      font-size: 0.6rem;
       background: $color-black;
       animation: fadeUp $animation-delay-200;
 

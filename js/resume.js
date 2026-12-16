@@ -36,14 +36,14 @@ function renderSkills(category = "all-skills") {
     .map((skill) => {
       return `
       <div class="skill d-flex flex-column justify-content-center align-items-center">
-        <div class="skill__icon-wrapper rounded-3">
+        <div class="skill__icon-wrapper">
           <img
             src=${skill.imageSrc}
             class="w-100 h-100 object-fit-cover"
             alt="${skill.name} Icon"
           />
         </div>
-        <p class="skill__name fs-6">${skill.name}</p>
+        <p class="skill__name fs-md">${skill.name}</p>
       </div>`;
     })
     .join("");

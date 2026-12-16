@@ -19,9 +19,9 @@ function renderProjectsMarkup() {
   const markup = currentData
     .map((project) => {
       return `
-      <div class="projects__container--item d-flex flex-column rounded-5" data-project-id=${project.id}>
+      <div class="projects__container--item d-flex flex-column rounded-9" data-project-id=${project.id}>
         <div
-          class="projects__container--item--image rounded-4 overflow-hidden"
+          class="projects__container--item--image rounded-8 overflow-hidden"
         >
           <img
             src="./assets/images/${project.image}"
@@ -37,7 +37,7 @@ function renderProjectsMarkup() {
         >
           <a
             href="${project.links.liveVersion}"
-            class="d-flex justify-content-center align-items-center rounded-5 fs-6 fw-bold"
+            class="d-flex justify-content-center align-items-center rounded-9 fs-md fw-bold"
             target="_blank"
             rel="noopener"
             ><i
@@ -48,14 +48,14 @@ function renderProjectsMarkup() {
           >
           <a
             href="${project.links.sourceCode}"
-            class="d-flex justify-content-center align-items-center rounded-5 fs-6 fw-bold"
+            class="d-flex justify-content-center align-items-center rounded-9 fs-md fw-bold"
             target="_blank"
             rel="noopener"
             ><i class="fa-brands fa-github" aria-hidden="true"></i>
             <span>GitHub</span></a
           >
           <button
-            class="project-details-button rounded-5 fs-6 fw-bold"
+            class="project-details-button rounded-9 fs-md fw-bold"
             aria-label="Project details modal"
             ><i class="fa-solid fa-circle-info" aria-hidden="true"></i
           ></button>
@@ -86,7 +86,7 @@ export function renderPaginationMarkup() {
         return `<span class='pagination__page-buttons--dots fw-bold'>...</span>`;
       }
 
-      return `<button type='button' class='pagination__page-buttons--button fs-6 fw-bold ${page === currentPage ? "active" : ""}' data-page=${page}>${page}</button>`;
+      return `<button type='button' class='pagination__page-buttons--button fs-md fw-bold ${page === currentPage ? "active" : ""}' data-page=${page}>${page}</button>`;
     })
     .join("");
 
@@ -107,7 +107,7 @@ function renderModalTechnologiesMarkup(technologies) {
       return `
       <div class="d-flex flex-column align-items-center">
         <img src="./assets/images/${technology.technologyIcon}" class="w-100" alt="${technology.technologyName} Icon">
-        <p class="text-center m-0 fs-6">${technology.technologyName}</p>
+        <p class="text-center m-0 fs-md">${technology.technologyName}</p>
       </div>
     `;
     })

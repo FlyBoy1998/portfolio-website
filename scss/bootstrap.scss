@@ -1,30 +1,18 @@
-// display-headings configure
-$display-font-sizes: (
-  1: 6rem,
-  2: 5.5rem,
-  3: 5rem,
-  4: 4.5rem,
-  5: 4rem,
-  6: 3.5rem,
-);
+@use "../node_modules/bootstrap/scss/bootstrap" with (
+  $breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    2xl: 1800px,
+  ),
 
-// breakpoints configure
-$grid-breakpoints: (
-  xs: 0,
-  sm: 576px,
-  md: 768px,
-  lg: 992px,
-  xl: 1200px,
-  xxl: 1800px,
+  $container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1240px,
+    2xl: 1400px,
+  )
 );
-
-// container max-widths
-$container-max-widths: (
-  sm: 540px,
-  md: 720px,
-  lg: 960px,
-  xl: 1240px,
-  xxl: 1400px,
-);
-
-@import "../node_modules/bootstrap/scss/bootstrap.scss";

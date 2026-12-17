@@ -134,20 +134,20 @@ function renderProjectDetailsModalMarkup() {
 
       const markup = `
           <div class="dialog-header d-flex justify-content-between align-items-center ">
-            <h1 class="dialog-title display-6" id="project-details-dialog-label">
+            <h1 class="dialog-title fs-4xl" id="project-details-dialog-label">
               ${selectedProject.title}
             </h1>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close dialog"></button>
           </div>
           <div class="dialog-body">
             <section class="dialog-body__details">
-              <h2 class="dialog-body__details--title">Details</h2>
+              <h2 class="dialog-body__details--title mb-4">Details</h2>
               <p class="dialog-body__details--description m-0">
                 ${selectedProject.description}
               </p>
             </section>
             <section class="dialog-body__technologies">
-              <h2 class="dialog-body__technologies--title">
+              <h2 class="dialog-body__technologies--title mb-4">
                 Technologies Used
               </h2>
               <div class="dialog-body__technologies--icons d-flex flex-wrap">
@@ -155,7 +155,7 @@ function renderProjectDetailsModalMarkup() {
               </div>
             </section>
             <section class="dialog-body__mockups d-flex flex-column">
-              <h2>Multi Device Mockups</h2>
+              <h2 class='mb-4'>Multi Device Mockups</h2>
               <div class='w-100'>
                 <img src="./assets/images/${
                   selectedProject.mockups
@@ -165,39 +165,39 @@ function renderProjectDetailsModalMarkup() {
               </div>
             </section>
             <section class="dialog-body__performances">
-              <h2>Lighthouse Audit Summary</h2>
+              <h2 class='mb-4'>Lighthouse Audit Summary</h2>
               <div class='lighthouse'>
                 <div class='lighthouse__item'>
                   <div class='lighthouse__chart position-relative d-flex align-items-center'>
                     <canvas id='performance-chart'></canvas>
                     <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[0]}</span>
                   </div>
-                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-bolt-lightning" aria-hidden='true'></i> <span>Performance</span></h3>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-lg fw-bold'><i class="fa-solid fa-bolt-lightning" aria-hidden='true'></i> <span>Performance</span></h3>
                 </div>
                 <div class='lighthouse__item'>
                   <div class='lighthouse__chart position-relative d-flex align-items-center'>
                     <canvas id='accessibility-chart'></canvas>
                     <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[1]}</span>
                   </div>
-                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-person" aria-hidden='true'></i> <span>Accessibility</span></h3>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-lg fw-bold'><i class="fa-solid fa-person" aria-hidden='true'></i> <span>Accessibility</span></h3>
                 </div>
                 <div class='lighthouse__item'>
                   <div class='lighthouse__chart position-relative d-flex align-items-center'>
                     <canvas id='best-practices-chart'></canvas>
                     <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[2]}</span>
                   </div>
-                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-gauge-high" aria-hidden='true'></i> <span>Best Practices</span></h3>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-lg fw-bold'><i class="fa-solid fa-gauge-high" aria-hidden='true'></i> <span>Best Practices</span></h3>
                 </div>
                 <div class='lighthouse__item'>
                   <div class='lighthouse__chart position-relative d-flex align-items-center'>
                     <canvas id='seo-chart'></canvas>
                     <span class='lighthouse__score position-absolute d-flex justify-content-center align-items-center'>${selectedProject.lightHouseScores[3]}</span>
                   </div>
-                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-5 fw-bold'><i class="fa-solid fa-magnifying-glass" aria-hidden='true'></i> <span>SEO</span></h3>
+                  <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-lg fw-bold'><i class="fa-solid fa-magnifying-glass" aria-hidden='true'></i> <span>SEO</span></h3>
                 </div>
               </div>
             </section>
-            <section class="dialog-body__cta-links d-flex flex-column flex-sm-row">
+            <section class="dialog-body__cta-links d-flex flex-column sm:flex-row">
               <a href="${
                 selectedProject.links.liveVersion
               }" class="dialog-body__cta-links--live-version text-center" target="_blank" rel="noopener">

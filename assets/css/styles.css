@@ -138,6 +138,7 @@
   *::before,
   *::after {
     margin: 0;
+    padding: 0;
     box-sizing: inherit;
   }
 }
@@ -497,6 +498,11 @@ header,
   font-weight: 700;
   color: rgb(251, 160, 20);
 }
+#project-details-dialog .btn-close {
+  width: 2rem;
+  height: 2rem;
+  background-size: 1.25rem;
+}
 #project-details-dialog h2 {
   color: rgb(251, 160, 20);
   font-weight: 700;
@@ -537,7 +543,7 @@ header,
   grid-template-columns: repeat(4, 1fr);
 }
 #project-details-dialog .dialog-body__performances .lighthouse__item h3 {
-  gap: 0.6rem;
+  gap: 1rem;
   font-family: "Roboto", sans-serif;
   color: rgb(245, 245, 245);
 }
@@ -613,7 +619,6 @@ header,
   isolation: isolate;
   padding: 1rem;
   border-radius: 3rem;
-  color: rgb(245, 245, 245);
   background: rgb(16, 16, 16);
   animation: fadeUp 0.7s ease-out 200ms forwards;
   position: relative;

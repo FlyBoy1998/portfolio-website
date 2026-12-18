@@ -116,6 +116,19 @@
             font-family: $font-secondary;
             color: $color-white;
           }
+
+          &:nth-child(1) i {
+            color: #00e676;
+          }
+          &:nth-child(2) i {
+            color: #03a9f4;
+          }
+          &:nth-child(3) i {
+            color: #ffb428;
+          }
+          &:nth-child(4) i {
+            color: #c44dff;
+          }
         }
 
         &__chart {

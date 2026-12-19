@@ -1,6 +1,11 @@
 const navbar = document.querySelector(".navbar");
 const navbarHeight = navbar.getBoundingClientRect().height;
-const sections = document.querySelectorAll(".section");
+const sections = document.querySelectorAll(
+  "#home-section, #resume-section, #projects-section, #contact-section",
+);
+const navLinks = document.querySelectorAll(
+  ".navbar__links--link, .mobile-nav__links--link",
+);
 
 function isMobileViewport() {
   return window.matchMedia("(max-width: 992px) and (pointer: coarse)").matches;
@@ -36,6 +41,31 @@ function setSectionsPadding() {
     section.style.paddingBottom = `${navbarHeight}px`;
   });
 }
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    const visibleSections = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+    if (!visibleSections.length) return;
+
+    const activeSectionId = visibleSections[0].target.id;
+
+    navLinks.forEach((navLink) => {
+      const targetId = navLink.getAttribute("href").slice(1);
+
+      navLink.classList.toggle("active", activeSectionId === targetId);
+    });
+  },
+  {
+    root: null,
+    rootMargin: `-${navbar.offsetHeight}px 0px -20% 0px`,
+    threshold: [0, 0.25, 0.5, 0.75, 1],
+  },
+);
+
+sections.forEach((section) => observer.observe(section));
 
 ["DOMContentLoaded", "resize", "orientationchange"].forEach((event) =>
   window.addEventListener(event, setHeaderPadding),

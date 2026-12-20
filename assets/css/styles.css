@@ -228,7 +228,7 @@ header,
 }
 
 .navbar {
-  background-color: rgb(16, 16, 16);
+  background-color: transparent;
   color: rgb(245, 245, 245);
   height: 6rem;
   z-index: 3;
@@ -452,6 +452,7 @@ header,
 }
 
 .navbar-scroll {
+  background-color: rgb(16, 16, 16);
   box-shadow: 1px 2px 8px 3px rgba(255, 180, 40, 0.27);
 }
 
@@ -546,6 +547,18 @@ header,
   gap: 1rem;
   font-family: "Roboto", sans-serif;
   color: rgb(245, 245, 245);
+}
+#project-details-dialog .dialog-body__performances .lighthouse__item:nth-child(1) i {
+  color: #00e676;
+}
+#project-details-dialog .dialog-body__performances .lighthouse__item:nth-child(2) i {
+  color: #03a9f4;
+}
+#project-details-dialog .dialog-body__performances .lighthouse__item:nth-child(3) i {
+  color: #ffb428;
+}
+#project-details-dialog .dialog-body__performances .lighthouse__item:nth-child(4) i {
+  color: #c44dff;
 }
 #project-details-dialog .dialog-body__performances .lighthouse__chart {
   height: 7rem;

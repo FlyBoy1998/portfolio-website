@@ -31,6 +31,29 @@
   }
 }
 
+@mixin arrow-button($size: 3rem) {
+  width: $size;
+  height: $size;
+  border: 1px solid $color-primary;
+  border-radius: 1rem;
+  background-color: transparent;
+  color: $color-primary;
+  transition:
+    background-color 0.25s ease-out,
+    opacity 0.25s ease-out;
+
+  &:not(:disabled):active,
+  &:not(:disabled):hover {
+    background-color: $color-primary;
+    color: $color-black;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
 @mixin animated-gradient-glow {
   position: relative;
 

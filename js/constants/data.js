@@ -254,7 +254,7 @@ export const projectsData = [
       liveVersion: "",
       sourceCode: "",
     },
-    mockups: "",
+    mockups: "gm-solutions-mockup.png",
     image: "gm-solutions.jpg",
   },
 ];

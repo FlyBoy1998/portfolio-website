@@ -175,20 +175,25 @@
         >
           <p
             class="hero__role fade-up-initial position-relative d-flex justify-content-center align-items-center mb-4 fs-lg"
+            data-reveal="visible"
           >
             <i class="fa-solid fa-code" aria-hidden="true"></i>
             <span>Web Developer</span>
             <span>•</span>
           </p>
-          <h1 class="hero__title fade-up-initial">Florin Miron</h1>
+          <h1 class="hero__title fade-up-initial" data-reveal="visible">
+            Florin Miron
+          </h1>
           <p
             class="hero__description fade-up-initial w-50 text-center sm:text-start lh-lg mb-5 fs-lg text-white"
+            data-reveal="visible"
           >
             I build modern, high-quality web applications that are
             <span>fast, responsive</span> and <span>user-focused.</span>
           </p>
           <div
             class="hero__cta-buttons d-flex justify-content-center sm:justify-content-start align-items-center"
+            data-reveal-group="visible"
           >
             <a
               href="./cv/Florin-Miron-CV-November-2026.pdf"
@@ -231,19 +236,23 @@
         <div class="resume w-100">
           <div class="resume__intro d-flex flex-column">
             <div class="text-center sm:text-start">
-              <h1 class="resume__intro--heading">Why hire me?</h1>
+              <h1 class="resume__intro--heading" data-reveal>Why hire me?</h1>
             </div>
             <p
               class="resume__intro--description fs-md text-center sm:text-start"
+              data-reveal
             >
               I build responsive, user-friendly web applications with a strong
               focus on clean code, performance and real-world problem solving.
             </p>
-            <p class="resume__intro--subtext fs-lg text-center sm:text-start">
+            <p
+              class="resume__intro--subtext fs-lg text-center sm:text-start"
+              data-reveal
+            >
               I am a <span class="resume__intro--subtext--highlight"></span>
             </p>
           </div>
-          <div class="resume__strengths rounded-9">
+          <div class="resume__strengths rounded-9" data-reveal>
             <article class="resume__strengths--item d-flex align-items-center">
               <div
                 class="resume__strengths--item--icon d-flex justify-content-center align-items-center rounded-circle"
@@ -305,7 +314,7 @@
               </div>
             </article>
           </div>
-          <div class="resume__skills rounded-9">
+          <div class="resume__skills rounded-9" data-reveal>
             <h3 class="resume__skills--heading d-flex align-items-center mb-4">
               <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
               <span>Tech Stack</span>
@@ -348,7 +357,10 @@
             </div>
             <div class="resume__skills--technologies"></div>
           </div>
-          <div class="resume__experience d-flex align-items-center rounded-9">
+          <div
+            class="resume__experience d-flex align-items-center rounded-9"
+            data-reveal
+          >
             <div class="timeline position-relative d-flex flex-column">
               <article class="timeline__item position-relative">
                 <div class="timeline__marker position-absolute"></div>
@@ -406,26 +418,28 @@
       >
         <div class="projects w-100">
           <div class="text-center md:text-start">
-            <h1 class="projects__heading">My Projects</h1>
+            <h1 class="projects__heading" data-reveal>My Projects</h1>
           </div>
           <div class="projects__carousel">
             <button
               type="button"
               class="projects__carousel--prev"
+              data-reveal
               aria-label="Previous project"
             >
               <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             </button>
-            <div class="projects__container"></div>
+            <div class="projects__container" data-reveal-group></div>
             <button
               type="button"
               class="projects__carousel--next"
+              data-reveal
               aria-label="Next project"
             >
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
           </div>
-          <div class="pagination d-flex justify-content-center mt-3">
+          <div class="pagination d-flex justify-content-center mt-3" data-reveal>
             <div class="pagination__buttons d-flex align-items-center">
               <button
                 type="button"
@@ -459,15 +473,21 @@
         >
           <div class="contact__intro">
             <div class="text-center sm:text-start">
-              <h1 class="contact__heading">Get in touch</h1>
+              <h1 class="contact__heading" data-reveal>Get in touch</h1>
             </div>
-            <p class="contact__description fs-lg text-center sm:text-start">
+            <p
+              class="contact__description fs-lg text-center sm:text-start"
+              data-reveal
+            >
               Have a project in mind, a question or just want to say hello? I
               would be happy to hear from you.
             </p>
           </div>
 
-          <div class="contact__info d-flex flex-column w-100">
+          <div
+            class="contact__info d-flex flex-column w-100"
+            data-reveal-group
+          >
             <div
               class="contact__info--item d-flex align-items-center p-8 rounded-8"
             >
@@ -494,7 +514,7 @@
             </div>
           </div>
 
-          <div class="contact__socials d-flex">
+          <div class="contact__socials d-flex" data-reveal-group>
             <a
               href="https://github.com/FlyBoy1998"
               class="contact__socials--link"
@@ -514,12 +534,15 @@
           </div>
         </div>
 
-        <div class="form-container d-flex flex-column p-10 rounded-9">
+        <div
+          class="form-container d-flex flex-column p-10 rounded-9"
+          data-reveal
+        >
           <h2 class="form-container__heading fw-bold">
             <i class="fa-regular fa-comment-dots"></i> Send a message
           </h2>
           <form
-            class="contact-form fade-up-initial"
+            class="contact-form"
             action=""
             name="contact"
             netlify
@@ -625,6 +648,7 @@
     <script src="./js/resume.js" type="module"></script>
     <script src="./js/chart.js" type="module"></script>
     <script src="./js/projects.js" type="module"></script>
+    <script src="./js/reveal.js" type="module"></script>
     <script src="./js/script.js"></script>
   </body>
 </html>

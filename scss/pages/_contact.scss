@@ -7,7 +7,6 @@
 
     &__heading {
       @extend %main-heading;
-      animation: fadeUp $animation-delay-200;
     }
 
     &__description {
@@ -75,8 +74,6 @@
     }
 
     .contact-form {
-      animation: fadeUp $animation-delay-500;
-
       &__label {
         color: $color-white;
         font-size: 1.4rem;

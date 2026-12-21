@@ -1,0 +1,9 @@
+// The scroll animation itself lives in js/reveal.js.
+// Off-screen content is faded out, so bring it back when printing.
+@media print {
+  [data-reveal],
+  [data-reveal-group] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

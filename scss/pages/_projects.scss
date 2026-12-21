@@ -88,6 +88,10 @@
         &--links {
           gap: 1rem;
 
+          @include respond(tab-port-to-land) {
+            flex-wrap: wrap;
+          }
+
           & > *:not(:last-child) {
             flex: 1;
           }
@@ -102,6 +106,10 @@
               transition: color 0.25s ease-out;
 
               @include animated-gradient-glow;
+
+              @include respond(tab-port-to-land) {
+                flex: 0 0 100%;
+              }
 
               &:hover,
               &:active {

@@ -13,10 +13,49 @@
       @extend %main-heading;
     }
 
+    &__carousel {
+      min-width: 0;
+
+      @include respond(tab-port) {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      &--prev,
+      &--next {
+        display: none;
+
+        @include respond(tab-port) {
+          display: flex;
+          flex-shrink: 0;
+          justify-content: center;
+          align-items: center;
+          font-size: 1.8rem;
+
+          @include arrow-button(4.4rem);
+        }
+      }
+    }
+
     &__container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.4rem;
+
+      @include respond(tab-port) {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+      }
 
       &--item {
         gap: 0.4rem;
@@ -27,8 +66,19 @@
 
         @include gradient-border;
 
+        @include respond(tab-port) {
+          flex: 0 0 100%;
+          min-width: 0;
+          scroll-snap-align: start;
+        }
+
         &--image {
           height: 8.6rem;
+
+          @include respond(tab-port) {
+            height: auto;
+            aspect-ratio: 16 / 9;
+          }
         }
 
         &--heading {

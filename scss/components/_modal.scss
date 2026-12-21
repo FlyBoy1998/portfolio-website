@@ -1,4 +1,15 @@
+@mixin fullscreen-dialog {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+}
+
 #project-details-dialog {
+  --dialog-space: 3.6rem;
+
   display: none;
   opacity: 0;
   translate: 0 -3rem;
@@ -15,8 +26,26 @@
   width: min(90%, 120rem);
   max-width: none;
   max-height: 90vh;
-  padding: 1rem;
+  max-height: 90dvh;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   background-color: $color-black;
+
+  @include respond(tab-land) {
+    --dialog-space: 3rem;
+  }
+
+  // Use the whole screen where space is tight
+  @media only screen and (max-height: 32em) and (orientation: landscape) {
+    --dialog-space: 2.4rem;
+    @include fullscreen-dialog;
+  }
+
+  @include respond(phone-port) {
+    --dialog-space: 2rem;
+    @include fullscreen-dialog;
+  }
 
   &[open] {
     display: block;
@@ -47,15 +76,35 @@
     opacity: 1;
   }
 
+  // Keeps the title and close button in reach while the content scrolls
+  .dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    gap: 2rem;
+    padding: 1.6rem var(--dialog-space);
+    background-color: $color-black;
+  }
+
   .dialog-title {
+    min-width: 0;
+    margin: 0;
     font-weight: 700;
     color: $color-primary;
+    overflow-wrap: anywhere;
   }
 
   .btn-close {
+    flex-shrink: 0;
     width: 2rem;
     height: 2rem;
     background-size: 1.25rem;
+
+    @include respond(tab-land) {
+      width: 3.6rem;
+      height: 3.6rem;
+      background-size: 2rem;
+    }
   }
 
   h2 {
@@ -75,20 +124,19 @@
       "performance mockups"
       "technologies technologies"
       "links links";
-    grid-auto-columns: 1fr;
-    gap: 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.6rem 3.6rem;
+    padding: 0.6rem var(--dialog-space) var(--dialog-space);
 
-    @include respond(tab-land) {
-      grid-template-areas:
-        "details"
-        "performance"
-        "mockups"
-        "technologies"
-        "links";
+    @include respond(tab-port) {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
     }
 
-    @include respond(phone-port) {
-      gap: 6rem;
+    &--no-mockups {
+      display: flex;
+      flex-direction: column;
     }
 
     &__details {
@@ -102,13 +150,23 @@
         color: $color-white;
         font-size: 1.3rem;
         letter-spacing: 0.8px;
+
+        @include respond(tab-land) {
+          font-size: 1.5rem;
+        }
+
+        @include respond(tab-port) {
+          font-size: 1.7rem;
+        }
       }
     }
 
     &__performances {
+      grid-area: performance;
+
       .lighthouse {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
 
         &__item {
           h3 {
@@ -145,8 +203,11 @@
     &__mockups {
       grid-area: mockups;
 
-      div {
-        flex-grow: 1;
+      img {
+        display: block;
+        height: auto;
+        max-width: 70rem;
+        margin: 0 auto;
       }
     }
 
@@ -154,24 +215,45 @@
       grid-area: technologies;
 
       &--icons {
+        display: flex;
+        flex-wrap: wrap;
         gap: 1.6rem;
 
+        @include respond(phone-port) {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr));
+          gap: 1.2rem;
+        }
+
         div {
-          width: 8.2rem;
+          width: 9rem;
           background-color: $color-smoke-dark;
-          padding: 1.4rem;
+          padding: 1.4rem 0.8rem;
           border-radius: 1rem;
           color: $color-white;
           gap: 0.6rem;
 
+          @include respond(phone-port) {
+            width: auto;
+          }
+
+          img {
+            max-width: 5.4rem;
+          }
+
           p {
             font-size: 1.2rem;
+
+            @include respond(tab-port) {
+              font-size: 1.4rem;
+            }
           }
         }
       }
     }
 
     &__cta-links {
+      grid-area: links;
       gap: 1rem;
 
       @include respond(phone-port) {

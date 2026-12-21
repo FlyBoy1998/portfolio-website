@@ -186,6 +186,10 @@ function renderProjectDetailsModalMarkup() {
         (project) => project.id === projectId,
       );
 
+      // Projects in progress may not have mockups or Lighthouse scores yet
+      const hasMockups = Boolean(selectedProject.mockups);
+      const hasScores = selectedProject.lightHouseScores.length > 0;
+
       const markup = `
           <div class="dialog-header d-flex justify-content-between align-items-center ">
             <h1 class="dialog-title fs-4xl" id="project-details-dialog-label">
@@ -193,31 +197,16 @@ function renderProjectDetailsModalMarkup() {
             </h1>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close dialog"></button>
           </div>
-          <div class="dialog-body">
+          <div class="dialog-body ${hasMockups ? "" : "dialog-body--no-mockups"}">
             <section class="dialog-body__details">
               <h2 class="dialog-body__details--title mb-4">Details</h2>
               <p class="dialog-body__details--description m-0">
                 ${selectedProject.description}
               </p>
             </section>
-            <section class="dialog-body__technologies">
-              <h2 class="dialog-body__technologies--title mb-4">
-                Technologies Used
-              </h2>
-              <div class="dialog-body__technologies--icons d-flex flex-wrap">
-                ${renderModalTechnologiesMarkup(selectedProject.technologies)}
-              </div>
-            </section>
-            <section class="dialog-body__mockups d-flex flex-column">
-              <h2 class='mb-4'>Multi Device Mockups</h2>
-              <div class='w-100'>
-                <img src="./assets/images/${
-                  selectedProject.mockups
-                }" class="w-100 h-100 object-fit-cover" alt="${
-                  selectedProject.title
-                } multi device mockups">
-              </div>
-            </section>
+            ${
+              hasScores
+                ? `
             <section class="dialog-body__performances">
               <h2 class='mb-4'>Lighthouse Audit Summary</h2>
               <div class='lighthouse'>
@@ -249,6 +238,33 @@ function renderProjectDetailsModalMarkup() {
                   </div>
                   <h3 class='d-flex flex-column align-items-center mt-4 text-center fs-lg fw-bold'><i class="fa-solid fa-magnifying-glass" aria-hidden='true'></i> <span>SEO</span></h3>
                 </div>
+              </div>
+            </section>
+            `
+                : ""
+            }
+            ${
+              hasMockups
+                ? `
+            <section class="dialog-body__mockups d-flex flex-column">
+              <h2 class='mb-4'>Multi Device Mockups</h2>
+              <div class='w-100'>
+                <img src="./assets/images/${
+                  selectedProject.mockups
+                }" class="w-100" alt="${
+                  selectedProject.title
+                } multi device mockups">
+              </div>
+            </section>
+            `
+                : ""
+            }
+            <section class="dialog-body__technologies">
+              <h2 class="dialog-body__technologies--title mb-4">
+                Technologies Used
+              </h2>
+              <div class="dialog-body__technologies--icons">
+                ${renderModalTechnologiesMarkup(selectedProject.technologies)}
               </div>
             </section>
             <section class="dialog-body__cta-links d-flex flex-column sm:flex-row">

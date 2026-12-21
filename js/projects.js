@@ -10,13 +10,25 @@ const paginationPageButtons = document.querySelector(
   ".pagination__page-buttons",
 );
 
+const carouselPrevButton = document.querySelector(".projects__carousel--prev");
+const carouselNextButton = document.querySelector(".projects__carousel--next");
+
+const carouselMediaQuery = window.matchMedia("(max-width: 48em)");
+const reducedMotionQuery = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+);
+
 let currentPage = 1;
+let carouselIndex = 0;
+let carouselScrollTimeout;
 
 function renderProjectsMarkup() {
   projectsContainer.innerHTML = "";
-  const { currentData } = pagination(currentPage, projectsData);
+  const visibleProjects = carouselMediaQuery.matches
+    ? projectsData
+    : pagination(currentPage, projectsData).currentData;
 
-  const markup = currentData
+  const markup = visibleProjects
     .map((project) => {
       return `
       <div class="projects__container--item d-flex flex-column rounded-9" data-project-id=${project.id}>
@@ -66,6 +78,48 @@ function renderProjectsMarkup() {
     .join("");
 
   projectsContainer.insertAdjacentHTML("afterbegin", markup);
+}
+
+function updateCarouselButtons() {
+  carouselPrevButton.disabled = carouselIndex === 0;
+  carouselNextButton.disabled =
+    carouselIndex >= projectsContainer.children.length - 1;
+}
+
+function getCardOffset(index) {
+  const cards = projectsContainer.children;
+
+  return cards[index].offsetLeft - cards[0].offsetLeft;
+}
+
+function goToCard(index) {
+  const lastIndex = projectsContainer.children.length - 1;
+
+  carouselIndex = Math.min(Math.max(index, 0), lastIndex);
+  projectsContainer.scrollTo({
+    left: getCardOffset(carouselIndex),
+    behavior: reducedMotionQuery.matches ? "instant" : "smooth",
+  });
+  updateCarouselButtons();
+}
+
+function handleCarouselScroll() {
+  clearTimeout(carouselScrollTimeout);
+  carouselScrollTimeout = setTimeout(() => {
+    if (!carouselMediaQuery.matches || projectsContainer.children.length < 2) {
+      return;
+    }
+
+    carouselIndex = Math.round(projectsContainer.scrollLeft / getCardOffset(1));
+    updateCarouselButtons();
+  }, 100);
+}
+
+function handleBreakpointChange() {
+  carouselIndex = 0;
+  renderProjectsMarkup();
+  projectsContainer.scrollLeft = 0;
+  updateCarouselButtons();
 }
 
 function setCurrentPage(selectedPage) {
@@ -220,7 +274,12 @@ function renderProjectDetailsModalMarkup() {
 }
 
 paginationContainer.addEventListener("click", handlePageChange);
+carouselPrevButton.addEventListener("click", () => goToCard(carouselIndex - 1));
+carouselNextButton.addEventListener("click", () => goToCard(carouselIndex + 1));
+projectsContainer.addEventListener("scroll", handleCarouselScroll);
+carouselMediaQuery.addEventListener("change", handleBreakpointChange);
 
 renderProjectDetailsModalMarkup();
 renderProjectsMarkup();
 renderPaginationMarkup();
+updateCarouselButtons();

@@ -111,6 +111,13 @@
     stroke-dashoffset: -300;
   }
 }
+@media print {
+  [data-reveal],
+  [data-reveal-group] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 #finisher-canvas {
   position: fixed !important;
   inset: 0 !important;
@@ -457,6 +464,7 @@ header,
 }
 
 #project-details-dialog {
+  --dialog-space: 3.6rem;
   display: none;
   opacity: 0;
   translate: 0 -3rem;
@@ -467,8 +475,38 @@ header,
   width: min(90%, 120rem);
   max-width: none;
   max-height: 90vh;
-  padding: 1rem;
+  max-height: 90dvh;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
   background-color: rgb(16, 16, 16);
+}
+@media only screen and (max-width: 62em) {
+  #project-details-dialog {
+    --dialog-space: 3rem;
+  }
+}
+@media only screen and (max-height: 32em) and (orientation: landscape) {
+  #project-details-dialog {
+    --dialog-space: 2.4rem;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+  }
+}
+@media only screen and (max-width: 36em) {
+  #project-details-dialog {
+    --dialog-space: 2rem;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+  }
 }
 #project-details-dialog[open] {
   display: block;
@@ -495,14 +533,33 @@ header,
 #project-details-dialog[open]::backdrop {
   opacity: 1;
 }
+#project-details-dialog .dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  gap: 2rem;
+  padding: 1.6rem var(--dialog-space);
+  background-color: rgb(16, 16, 16);
+}
 #project-details-dialog .dialog-title {
+  min-width: 0;
+  margin: 0;
   font-weight: 700;
   color: rgb(251, 160, 20);
+  overflow-wrap: anywhere;
 }
 #project-details-dialog .btn-close {
+  flex-shrink: 0;
   width: 2rem;
   height: 2rem;
   background-size: 1.25rem;
+}
+@media only screen and (max-width: 62em) {
+  #project-details-dialog .btn-close {
+    width: 3.6rem;
+    height: 3.6rem;
+    background-size: 2rem;
+  }
 }
 #project-details-dialog h2 {
   color: rgb(251, 160, 20);
@@ -514,18 +571,20 @@ header,
 #project-details-dialog .dialog-body {
   display: grid;
   grid-template-areas: "details mockups" "performance mockups" "technologies technologies" "links links";
-  grid-auto-columns: 1fr;
-  gap: 4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.6rem 3.6rem;
+  padding: 0.6rem var(--dialog-space) var(--dialog-space);
 }
-@media only screen and (max-width: 62em) {
+@media only screen and (max-width: 48em) {
   #project-details-dialog .dialog-body {
-    grid-template-areas: "details" "performance" "mockups" "technologies" "links";
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
   }
 }
-@media only screen and (max-width: 36em) {
-  #project-details-dialog .dialog-body {
-    gap: 6rem;
-  }
+#project-details-dialog .dialog-body--no-mockups {
+  display: flex;
+  flex-direction: column;
 }
 #project-details-dialog .dialog-body__details {
   grid-area: details;
@@ -539,9 +598,22 @@ header,
   font-size: 1.3rem;
   letter-spacing: 0.8px;
 }
+@media only screen and (max-width: 62em) {
+  #project-details-dialog .dialog-body__details--description {
+    font-size: 1.5rem;
+  }
+}
+@media only screen and (max-width: 48em) {
+  #project-details-dialog .dialog-body__details--description {
+    font-size: 1.7rem;
+  }
+}
+#project-details-dialog .dialog-body__performances {
+  grid-area: performance;
+}
 #project-details-dialog .dialog-body__performances .lighthouse {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 #project-details-dialog .dialog-body__performances .lighthouse__item h3 {
   gap: 1rem;
@@ -570,27 +642,53 @@ header,
 #project-details-dialog .dialog-body__mockups {
   grid-area: mockups;
 }
-#project-details-dialog .dialog-body__mockups div {
-  flex-grow: 1;
+#project-details-dialog .dialog-body__mockups img {
+  display: block;
+  height: auto;
+  max-width: 70rem;
+  margin: 0 auto;
 }
 #project-details-dialog .dialog-body__technologies {
   grid-area: technologies;
 }
 #project-details-dialog .dialog-body__technologies--icons {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.6rem;
 }
+@media only screen and (max-width: 36em) {
+  #project-details-dialog .dialog-body__technologies--icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr));
+    gap: 1.2rem;
+  }
+}
 #project-details-dialog .dialog-body__technologies--icons div {
-  width: 8.2rem;
+  width: 9rem;
   background-color: rgb(33, 33, 33);
-  padding: 1.4rem;
+  padding: 1.4rem 0.8rem;
   border-radius: 1rem;
   color: rgb(245, 245, 245);
   gap: 0.6rem;
 }
+@media only screen and (max-width: 36em) {
+  #project-details-dialog .dialog-body__technologies--icons div {
+    width: auto;
+  }
+}
+#project-details-dialog .dialog-body__technologies--icons div img {
+  max-width: 5.4rem;
+}
 #project-details-dialog .dialog-body__technologies--icons div p {
   font-size: 1.2rem;
 }
+@media only screen and (max-width: 48em) {
+  #project-details-dialog .dialog-body__technologies--icons div p {
+    font-size: 1.4rem;
+  }
+}
 #project-details-dialog .dialog-body__cta-links {
+  grid-area: links;
   gap: 1rem;
 }
 @media only screen and (max-width: 36em) {
@@ -1002,6 +1100,11 @@ header,
 .pagination {
   padding: 1rem;
 }
+@media only screen and (max-width: 48em) {
+  .pagination {
+    display: none;
+  }
+}
 .pagination__buttons {
   gap: 1rem;
 }
@@ -1012,11 +1115,15 @@ header,
   border-radius: 1rem;
   background-color: transparent;
   color: rgb(251, 160, 20);
-  transition: background-color 0.25s ease-out;
+  transition: background-color 0.25s ease-out, opacity 0.25s ease-out;
 }
-.pagination__prev:active, .pagination__prev:hover, .pagination__next:active, .pagination__next:hover {
+.pagination__prev:not(:disabled):active, .pagination__prev:not(:disabled):hover, .pagination__next:not(:disabled):active, .pagination__next:not(:disabled):hover {
   background-color: rgb(251, 160, 20);
   color: rgb(16, 16, 16);
+}
+.pagination__prev:disabled, .pagination__next:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 .pagination__page-buttons {
   gap: 1rem;
@@ -1056,10 +1163,61 @@ header,
   display: grid;
   grid-template-rows: auto 1fr auto;
 }
+#projects-section .projects__carousel {
+  min-width: 0;
+}
+@media only screen and (max-width: 48em) {
+  #projects-section .projects__carousel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+#projects-section .projects__carousel--prev, #projects-section .projects__carousel--next {
+  display: none;
+}
+@media only screen and (max-width: 48em) {
+  #projects-section .projects__carousel--prev, #projects-section .projects__carousel--next {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 1px solid rgb(251, 160, 20);
+    border-radius: 1rem;
+    background-color: transparent;
+    color: rgb(251, 160, 20);
+    transition: background-color 0.25s ease-out, opacity 0.25s ease-out;
+  }
+  #projects-section .projects__carousel--prev:not(:disabled):active, #projects-section .projects__carousel--prev:not(:disabled):hover, #projects-section .projects__carousel--next:not(:disabled):active, #projects-section .projects__carousel--next:not(:disabled):hover {
+    background-color: rgb(251, 160, 20);
+    color: rgb(16, 16, 16);
+  }
+  #projects-section .projects__carousel--prev:disabled, #projects-section .projects__carousel--next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
 #projects-section .projects__container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.4rem;
+}
+@media only screen and (max-width: 48em) {
+  #projects-section .projects__container {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  #projects-section .projects__container::-webkit-scrollbar {
+    display: none;
+  }
 }
 #projects-section .projects__container--item {
   gap: 0.4rem;
@@ -1083,14 +1241,32 @@ header,
   z-index: -1;
   pointer-events: none;
 }
+@media only screen and (max-width: 48em) {
+  #projects-section .projects__container--item {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
 #projects-section .projects__container--item--image {
   height: 8.6rem;
+}
+@media only screen and (max-width: 48em) {
+  #projects-section .projects__container--item--image {
+    height: auto;
+    aspect-ratio: 16/9;
+  }
 }
 #projects-section .projects__container--item--heading {
   font-family: "Roboto", sans-serif;
 }
 #projects-section .projects__container--item--links {
   gap: 1rem;
+}
+@media only screen and (min-width: 48.01em) and (max-width: 62em) {
+  #projects-section .projects__container--item--links {
+    flex-wrap: wrap;
+  }
 }
 #projects-section .projects__container--item--links > *:not(:last-child) {
   flex: 1;
@@ -1122,6 +1298,11 @@ header,
 }
 #projects-section .projects__container--item--links > *:first-child::after {
   filter: blur(3.5rem);
+}
+@media only screen and (min-width: 48.01em) and (max-width: 62em) {
+  #projects-section .projects__container--item--links > *:first-child {
+    flex: 0 0 100%;
+  }
 }
 #projects-section .projects__container--item--links > *:first-child:hover, #projects-section .projects__container--item--links > *:first-child:active {
   color: rgb(245, 245, 245);
@@ -1160,9 +1341,6 @@ header,
 }
 #contact-section .contact {
   gap: 1.6rem;
-}
-#contact-section .contact__heading {
-  animation: fadeUp 0.7s ease-out 200ms forwards;
 }
 #contact-section .contact__description {
   color: rgb(145, 145, 145);
@@ -1254,9 +1432,6 @@ header,
 }
 #contact-section .form-container__heading i {
   color: rgb(251, 160, 20);
-}
-#contact-section .form-container .contact-form {
-  animation: fadeUp 0.7s ease-out 500ms forwards;
 }
 #contact-section .form-container .contact-form__label {
   color: rgb(245, 245, 245);

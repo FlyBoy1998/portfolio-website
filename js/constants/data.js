@@ -251,8 +251,8 @@ export const projectsData = [
     ],
     lightHouseScores: [],
     links: {
-      liveVersion: "",
-      sourceCode: "",
+      liveVersion: "https://gm-solutions-uk.netlify.app/",
+      sourceCode: "https://github.com/FlyBoy1998/GM-Solutions",
     },
     mockups: "gm-solutions-mockup.png",
     image: "gm-solutions.jpg",

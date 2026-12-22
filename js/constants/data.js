@@ -249,7 +249,7 @@ export const projectsData = [
         technologyIcon: "supabase-icon.png",
       },
     ],
-    lightHouseScores: [],
+    lightHouseScores: [73, 100, 100, 92],
     links: {
       liveVersion: "https://gm-solutions-uk.netlify.app/",
       sourceCode: "https://github.com/FlyBoy1998/GM-Solutions",
